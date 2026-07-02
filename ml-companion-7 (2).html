@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML Companion — Hero Guide & Tools by Gilzhar Alief</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#05080f;--bg2:#0a0e1a;--bg3:#0e1320;--border:#1a2540;--gold:#f59e0b;--gold2:#fbbf24;--cyan:#22d3ee;--text:#e2e8f0;--muted:#64748b;--muted2:#94a3b8;--red:#ef4444;--green:#34d399;--purple:#a78bfa}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 60% at 50% -10%,#f59e0b0d 0%,transparent 55%),radial-gradient(ellipse 60% 40% at 80% 90%,#22d3ee07 0%,transparent 50%);z-index:0}
+.auth-wrap>*{position:relative;z-index:1}
+/* NAV */
+nav{background:linear-gradient(180deg,#0e1422 0%,#0c1020 100%);border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;gap:4px;position:sticky;top:0;z-index:100;flex-wrap:wrap;box-shadow:0 2px 20px #00000066}
+.logo{color:var(--gold);font-weight:900;font-size:20px;letter-spacing:1px;padding:14px 12px 14px 0;text-shadow:0 0 24px #f59e0baa;white-space:nowrap}
+.logo span{font-size:10px;color:#f59e0bcc;font-weight:800;letter-spacing:1px;display:block;margin-top:-2px}
+.nav-btn{background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted);padding:12px 12px;cursor:pointer;font-weight:600;font-size:13px;transition:all .2s}
+.nav-btn.active{color:var(--gold);border-bottom-color:var(--gold);background:#1e2a4022}
+.nav-btn:hover{color:var(--text)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;padding:8px 0}
+.user-info{color:var(--muted);font-size:13px}
+/* PAGES */
+.page{display:none;max-width:1100px;margin:0 auto;padding:24px 16px}
+.page.active{display:block}
+/* CARDS */
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px}
+.hero-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;position:relative}
+.hero-card:hover{border-color:#f59e0b66;transform:translateY(-2px);box-shadow:0 6px 24px #f59e0b18}
+/* GRID */
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+/* INPUTS */
+input,select{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:14px;outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)44}
+/* BUTTONS */
+.btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;font-weight:700;font-size:14px;transition:all .2s;font-family:inherit}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.btn-sec{background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:14px;transition:all .2s;font-family:inherit}
+.btn-sec:hover{border-color:var(--gold)44}
+.btn-danger{background:#ef444422;color:#ef4444;border:1px solid #ef4444;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:13px;font-family:inherit}
+/* BADGES */
+.badge{border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;display:inline-block}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:#00000088;display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
+.modal-box{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:24px;max-width:500px;width:100%;max-height:80vh;overflow-y:auto}
+/* AUTH */
+.auth-wrap{min-height:100vh;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+/* PROGRESS */
+.progress-bar{background:var(--bg2);border-radius:8px;height:6px;margin-bottom:24px}
+.progress-fill{background:linear-gradient(90deg,var(--gold),#d97706);height:6px;border-radius:8px;transition:width .3s}
+/* TIMER DISPLAY */
+.timer-big{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 32px;text-align:center}
+.timer-num{font-size:42px;font-weight:900;color:var(--gold);letter-spacing:3px;font-variant-numeric:tabular-nums}
+/* ALERTS */
+.alert-box{border-radius:8px;padding:10px 16px;margin-bottom:8px;font-weight:700}
+/* ROLE FILTERS */
+.role-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+/* QUIZ OPTIONS */
+.quiz-opt{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);cursor:pointer;text-align:left;font-size:14px;font-weight:600;width:100%;margin-bottom:8px;transition:all .2s;font-family:inherit}
+.quiz-opt:hover{border-color:#f59e0b44}
+.quiz-opt.correct{background:#052e16;border-color:#34d399;color:#34d399}
+.quiz-opt.wrong{background:#1c0b0b;border-color:#ef4444;color:#ef4444}
+/* TAGS */
+.tag{background:var(--border);border-radius:6px;padding:3px 8px;font-size:12px;color:var(--muted2);margin:2px;display:inline-block}
+/* COUNTER PICKS */
+.enemy-pick{background:#ef444422;border:1px solid #ef4444;color:#ef4444;border-radius:20px;padding:4px 12px;cursor:pointer;font-size:13px;font-weight:600;display:inline-block;margin:3px}
+.lane-btn{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted2);transition:all .2s;font-family:inherit}
+.lane-btn:hover{border-color:var(--gold)44;color:var(--text)}
+.lane-btn.active{background:var(--gold)22;border-color:var(--gold);color:var(--gold)}
+.counter-hero{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;text-align:center;min-width:80px;display:inline-block;margin:4px}
+/* SEARCH RESULTS */
+.search-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+/* BRAND */
+.brand-name{font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#fbbf24,#f59e0b 45%,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase;display:inline-block;white-space:nowrap}
+.brand-ribbon{display:inline-block;background:#0c1020;border:1px solid #f59e0b55;border-radius:6px;padding:6px 22px;transform:skewX(-8deg);box-shadow:0 6px 18px #00000066}
+.brand-ribbon .brand-name{transform:skewX(8deg)}
+.brand-tagline{color:#ef4444;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:6px;text-align:center}
+/* PATCH BANNER */
+.patch-banner{background:linear-gradient(135deg,#1a1206,#0c1020);border:1px solid #f59e0b55;border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.patch-chip{border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;display:inline-block;margin:3px;cursor:pointer;border:1px solid;transition:transform .15s}
+.patch-chip:hover{transform:translateY(-2px)}
+.patch-chip.buff{background:#05291633;color:#34d399;border-color:#34d39955}
+.patch-chip.nerf{background:#2a0a0a55;color:#f87171;border-color:#f8717155}
+.patch-chip.adjust{background:#1e1b3355;color:#a78bfa;border-color:#a78bfa55}
+.hero-patch-flag{position:absolute;top:6px;right:6px;font-size:13px;line-height:1}
+/* DRAFT SLOTS */
+.draft-slots{display:flex;gap:8px;flex-wrap:wrap}
+.draft-slot{width:64px;flex-shrink:0;text-align:center;border-radius:10px;padding:8px 4px;position:relative;transition:all .2s}
+.draft-slot.filled{background:#ef444422;border:1px solid #ef444466;cursor:pointer}
+.draft-slot.filled:hover{border-color:#ef4444;transform:translateY(-2px)}
+.draft-slot.empty{background:var(--bg2);border:1px dashed #334155;color:var(--muted)}
+.draft-slot .slot-remove{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;line-height:16px;display:none;font-weight:700}
+.draft-slot.filled:hover .slot-remove{display:block}
+.lane-open-badge{font-size:10px;background:#f59e0b22;color:#f59e0b;border:1px solid #f59e0b44;border-radius:20px;padding:2px 8px;margin-left:auto;font-weight:800;white-space:nowrap}
+@media(max-width:600px){
+  .nav-btn{padding:10px 8px;font-size:12px}
+  .logo{font-size:16px}
+  .hero-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<!-- AUTH PAGE -->
+<div id="auth-page" class="auth-wrap" style="min-height:100vh;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden">
+  <!-- Background glow blobs -->
+  <div style="position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,#f59e0b18 0%,transparent 70%);pointer-events:none"></div>
+  <div style="position:absolute;bottom:-60px;left:10%;width:300px;height:200px;background:radial-gradient(ellipse,#22d3ee0a 0%,transparent 70%);pointer-events:none"></div>
+
+  <!-- GIANT BIKER CHARACTER -->
+  <div style="animation:bobUp 3s ease-in-out infinite;position:relative;z-index:2;margin-bottom:0px">
+    <style>
+      @keyframes bobUp{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      @keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 18px #f59e0b88)}50%{filter:drop-shadow(0 0 36px #f59e0bcc)}}
+      @keyframes speedLine{0%{opacity:0;transform:translateX(20px)}50%{opacity:.7}100%{opacity:0;transform:translateX(-10px)}}
+    </style>
+    <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" width="380" height="310" style="animation:glowPulse 3s ease-in-out infinite">
+      <defs>
+        <radialGradient id="glo" cx="50%" cy="70%" r="60%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity=".25"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="jkt" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+        <linearGradient id="jktStripe" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+        <linearGradient id="bike" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#374151"/>
+          <stop offset="100%" stop-color="#1f2937"/>
+        </linearGradient>
+        <linearGradient id="hlm" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e293b"/>
+          <stop offset="60%" stop-color="#111827"/>
+        </linearGradient>
+        <filter id="gfx"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="softglow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+
+      <!-- Ground glow -->
+      <ellipse cx="210" cy="310" rx="140" ry="22" fill="url(#glo)"/>
+
+      <!-- ═══ MOTOR / BIKE ═══ -->
+      <!-- Rear wheel -->
+      <circle cx="110" cy="272" r="48" fill="url(#bike)" stroke="#4b5563" stroke-width="6"/>
+      <circle cx="110" cy="272" r="34" fill="#111827" stroke="#6b7280" stroke-width="3"/>
+      <!-- Spokes rear -->
+      <line x1="110" y1="238" x2="110" y2="306" stroke="#9ca3af" stroke-width="2"/>
+      <line x1="76" y1="272" x2="144" y2="272" stroke="#9ca3af" stroke-width="2"/>
+      <line x1="86" y1="248" x2="134" y2="296" stroke="#9ca3af" stroke-width="2"/>
+      <line x1="134" y1="248" x2="86" y2="296" stroke="#9ca3af" stroke-width="2"/>
+      <circle cx="110" cy="272" r="8" fill="#f59e0b"/>
+
+      <!-- Front wheel -->
+      <circle cx="310" cy="272" r="48" fill="url(#bike)" stroke="#4b5563" stroke-width="6"/>
+      <circle cx="310" cy="272" r="34" fill="#111827" stroke="#6b7280" stroke-width="3"/>
+      <!-- Spokes front -->
+      <line x1="310" y1="238" x2="310" y2="306" stroke="#9ca3af" stroke-width="2"/>
+      <line x1="276" y1="272" x2="344" y2="272" stroke="#9ca3af" stroke-width="2"/>
+      <line x1="286" y1="248" x2="334" y2="296" stroke="#9ca3af" stroke-width="2"/>
+      <line x1="334" y1="248" x2="286" y2="296" stroke="#9ca3af" stroke-width="2"/>
+      <circle cx="310" cy="272" r="8" fill="#f59e0b"/>
+
+      <!-- Frame main -->
+      <path d="M130 272 L158 222 L220 215 L285 230 L308 272" fill="none" stroke="#374151" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Top frame tube -->
+      <path d="M158 222 L200 185 L270 200 L285 230" fill="none" stroke="#4b5563" stroke-width="10" stroke-linecap="round"/>
+      <!-- Gold accent stripe on frame -->
+      <path d="M158 222 L200 185 L270 200" fill="none" stroke="url(#jktStripe)" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Engine block -->
+      <rect x="168" y="230" width="80" height="44" rx="8" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+      <rect x="175" y="237" width="22" height="16" rx="4" fill="#111827" stroke="#4b5563" stroke-width="1.5"/>
+      <rect x="205" y="237" width="22" height="16" rx="4" fill="#111827" stroke="#4b5563" stroke-width="1.5"/>
+      <!-- Exhaust gold line -->
+      <rect x="168" y="258" width="80" height="5" rx="2.5" fill="url(#jktStripe)"/>
+
+      <!-- Fuel tank -->
+      <ellipse cx="215" cy="208" rx="40" ry="18" fill="#1e293b" stroke="#374151" stroke-width="2"/>
+      <ellipse cx="215" cy="205" rx="30" ry="10" fill="#f59e0b" opacity=".15"/>
+
+      <!-- Seat -->
+      <path d="M185 195 Q215 185 245 195 L242 205 Q215 198 188 205 Z" fill="#111827" stroke="#374151" stroke-width="2"/>
+
+      <!-- Handlebar -->
+      <path d="M268 198 L298 188 L308 196" fill="none" stroke="#4b5563" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="308" cy="196" r="7" fill="#1f2937" stroke="#f59e0b" stroke-width="2"/>
+
+      <!-- Front fork -->
+      <line x1="290" y1="218" x2="310" y2="260" stroke="#374151" stroke-width="10" stroke-linecap="round"/>
+      <!-- Rear frame -->
+      <line x1="148" y1="245" x2="110" y2="260" stroke="#374151" stroke-width="10" stroke-linecap="round"/>
+
+      <!-- Exhaust pipe -->
+      <path d="M168 260 L125 255 L112 265" fill="none" stroke="#374151" stroke-width="8" stroke-linecap="round"/>
+      <path d="M112 265 L98 270" fill="none" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/>
+      <!-- Exhaust smoke dots -->
+      <circle cx="88" cy="266" r="4" fill="#6b7280" opacity=".4"/>
+      <circle cx="78" cy="260" r="6" fill="#6b7280" opacity=".25"/>
+      <circle cx="65" cy="254" r="8" fill="#6b7280" opacity=".12"/>
+
+      <!-- Speed lines left -->
+      <line x1="28" y1="258" x2="68" y2="258" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+      <line x1="18" y1="270" x2="62" y2="270" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+      <line x1="30" y1="246" x2="58" y2="246" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" opacity=".3"/>
+
+      <!-- ═══ RIDER BODY ═══ -->
+      <!-- Legs on bike -->
+      <path d="M190 235 L175 270 L195 270 L205 235" fill="url(#jkt)" stroke="#334155" stroke-width="1.5"/>
+      <path d="M230 235 L240 270 L260 270 L245 235" fill="url(#jkt)" stroke="#334155" stroke-width="1.5"/>
+      <!-- Boots -->
+      <ellipse cx="185" cy="272" rx="18" ry="7" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+      <ellipse cx="250" cy="272" rx="18" ry="7" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+      <!-- Boot gold buckles -->
+      <rect x="178" y="267" width="8" height="4" rx="1" fill="#f59e0b"/>
+      <rect x="243" y="267" width="8" height="4" rx="1" fill="#f59e0b"/>
+
+      <!-- Jacket body -->
+      <path d="M180 175 C174 178 162 190 160 215 L158 240 L275 240 L270 215 C268 190 256 178 248 175 Z" fill="url(#jkt)" stroke="#334155" stroke-width="2"/>
+      <!-- Jacket collar + zipper -->
+      <path d="M200 175 L214 235" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
+      <path d="M228 175 L214 235" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
+      <!-- Gold stripe left on jacket -->
+      <path d="M178 180 L172 232" stroke="url(#jktStripe)" stroke-width="4" stroke-linecap="round"/>
+      <!-- Gold stripe right on jacket -->
+      <path d="M250 180 L256 232" stroke="url(#jktStripe)" stroke-width="4" stroke-linecap="round"/>
+      <!-- Patch GA on jacket -->
+      <rect x="200" y="196" width="28" height="20" rx="4" fill="#f59e0b" opacity=".2"/>
+      <text x="214" y="211" text-anchor="middle" font-size="11" font-weight="900" fill="#f59e0b" font-family="Arial Black,sans-serif">GA</text>
+
+      <!-- Left arm -->
+      <path d="M178 185 L148 208 L155 218" fill="none" stroke="url(#jkt)" stroke-width="18" stroke-linecap="round"/>
+      <path d="M178 185 L148 208 L155 218" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+      <!-- Right arm (on handlebar) -->
+      <path d="M250 185 L285 195 L293 190" fill="none" stroke="url(#jkt)" stroke-width="18" stroke-linecap="round"/>
+      <path d="M250 185 L285 195 L293 190" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+      <!-- Gloves -->
+      <ellipse cx="153" cy="217" rx="12" ry="9" fill="#111827" stroke="#374151" stroke-width="2"/>
+      <ellipse cx="293" cy="192" rx="12" ry="9" fill="#111827" stroke="#374151" stroke-width="2"/>
+      <!-- Glove gold cuff -->
+      <rect x="143" y="212" width="20" height="3" rx="1" fill="#f59e0b" opacity=".7"/>
+      <rect x="283" y="187" width="20" height="3" rx="1" fill="#f59e0b" opacity=".7"/>
+
+      <!-- Neck -->
+      <rect x="204" y="152" width="20" height="20" rx="8" fill="#fde68a"/>
+
+      <!-- ═══ HELMET (besar & keren) ═══ -->
+      <!-- Outer helmet shell -->
+      <ellipse cx="214" cy="132" rx="55" ry="52" fill="url(#hlm)" stroke="#374151" stroke-width="3"/>
+      <!-- Helmet gold racing stripe top -->
+      <path d="M168 118 Q214 104 260 118" fill="none" stroke="url(#jktStripe)" stroke-width="6" stroke-linecap="round"/>
+      <!-- Visor (dark) -->
+      <path d="M164 145 Q170 170 214 174 Q258 170 264 145" fill="#0a0f1c" stroke="#22d3ee" stroke-width="2.5"/>
+      <!-- Visor inner glow line -->
+      <path d="M168 143 Q175 165 214 169 Q253 165 260 143" fill="none" stroke="#22d3ee" stroke-width="1.5" opacity=".5"/>
+      <!-- Eyes glowing through visor -->
+      <ellipse cx="196" cy="152" rx="12" ry="9" fill="#22d3ee" filter="url(#gfx)" opacity=".9"/>
+      <ellipse cx="232" cy="152" rx="12" ry="9" fill="#22d3ee" filter="url(#gfx)" opacity=".9"/>
+      <ellipse cx="197" cy="150" rx="4" ry="3" fill="#fff" opacity=".8"/>
+      <ellipse cx="233" cy="150" rx="4" ry="3" fill="#fff" opacity=".8"/>
+      <!-- Chin guard -->
+      <path d="M170 162 Q170 182 214 186 Q258 182 258 162 L252 168 Q214 176 176 168 Z" fill="#1e293b" stroke="#374151" stroke-width="2"/>
+      <!-- Vent slots top -->
+      <rect x="205" y="84" width="8" height="18" rx="3" fill="#111827" stroke="#4b5563" stroke-width="1.5"/>
+      <rect x="218" y="82" width="8" height="18" rx="3" fill="#111827" stroke="#4b5563" stroke-width="1.5"/>
+      <!-- Side vent left -->
+      <rect x="161" y="132" width="14" height="6" rx="2" fill="#111827" stroke="#4b5563" stroke-width="1"/>
+      <!-- Side vent right -->
+      <rect x="253" y="132" width="14" height="6" rx="2" fill="#111827" stroke="#4b5563" stroke-width="1"/>
+      <!-- Helmet club patch (small badge on side) -->
+      <ellipse cx="252" cy="108" rx="14" ry="10" fill="#f59e0b" opacity=".25" stroke="#f59e0b" stroke-width="1"/>
+      <text x="252" y="112" text-anchor="middle" font-size="7" font-weight="900" fill="#f59e0b" font-family="Arial Black">RMC</text>
+    </svg>
+  </div>
+
+  <!-- BIG TITLE -->
+  <div style="text-align:center;margin-bottom:6px;position:relative;z-index:2">
+    <div style="font-size:clamp(13px,3.5vw,16px);color:#f59e0b;font-weight:800;letter-spacing:8px;text-transform:uppercase;margin-bottom:4px;opacity:.8">⚡ RIDERS MOTOR CLUB ⚡</div>
+    <h1 style="font-size:clamp(42px,10vw,80px);font-weight:900;line-height:1;letter-spacing:-2px;background:linear-gradient(135deg,#fde68a 0%,#f59e0b 40%,#d97706 70%,#fbbf24 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 4px 24px #f59e0b88);margin-bottom:2px">GILZHAR</h1>
+    <h1 style="font-size:clamp(42px,10vw,80px);font-weight:900;line-height:1;letter-spacing:-2px;background:linear-gradient(135deg,#fde68a 0%,#f59e0b 40%,#d97706 70%,#fbbf24 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 4px 24px #f59e0b88);margin-bottom:10px">ALIEF</h1>
+    <div style="font-size:clamp(13px,2.5vw,17px);font-weight:700;color:#94a3b8;letter-spacing:4px;text-transform:uppercase;margin-bottom:4px">ML COMPANION</div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:6px">Hero Guide · Counter Pick · Map Quiz · Objective Timer</p>
+    <p style="color:#f59e0b88;font-size:11px;margin-bottom:28px;letter-spacing:.5px">🔥 Season 41 "Scarlet Embers" · Patch 2.1.88</p>
+  </div>
+  <div style="background:linear-gradient(145deg,#0e1525,#0a0e1a);border:1px solid #f59e0b22;border-radius:16px;padding:24px;width:100%;max-width:400px;box-shadow:0 0 60px #00000099,inset 0 1px 0 #f59e0b1a;position:relative;z-index:2">
+    <div style="display:flex;border-radius:10px;overflow:hidden;background:var(--bg2);margin-bottom:24px;border:1px solid #1a2540">
+      <button onclick="setAuthMode('login')" id="tab-login" style="flex:1;padding:11px;border:none;cursor:pointer;font-weight:800;font-size:14px;background:var(--gold);color:#000;font-family:inherit;letter-spacing:.5px">Login</button>
+      <button onclick="setAuthMode('register')" id="tab-register" style="flex:1;padding:11px;border:none;cursor:pointer;font-weight:800;font-size:14px;background:transparent;color:var(--muted);font-family:inherit">Register</button>
+    </div>
+    <div id="reg-name-wrap" style="display:none;margin-bottom:12px">
+      <input id="reg-name" placeholder="Nama" style="width:100%;background:#080d1a;border:1px solid #1e2d50;border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;outline:none">
+    </div>
+    <input id="auth-email" placeholder="Email" style="width:100%;margin-bottom:12px;background:#080d1a;border:1px solid #1e2d50;border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;outline:none">
+    <input id="auth-pass" type="password" placeholder="Password" style="width:100%;margin-bottom:16px;background:#080d1a;border:1px solid #1e2d50;border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;outline:none" onkeydown="if(event.key==='Enter')doAuth()">
+    <div id="auth-err" style="color:#ef4444;font-size:13px;margin-bottom:12px;display:none"></div>
+    <button class="btn" onclick="doAuth()" style="width:100%;padding:13px;font-size:15px;font-weight:900;letter-spacing:1px;border-radius:10px;box-shadow:0 4px 20px #f59e0b33" id="auth-btn">⚡ MASUK</button>
+    <p style="color:var(--muted);font-size:11px;text-align:center;margin-top:16px;opacity:.7">Data tersimpan lokal di device ini</p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app" style="display:none">
+  <nav>
+    <span class="logo">⚔️ ML Companion<span style="color:#f59e0bcc;font-weight:800;font-size:10px;letter-spacing:1.5px">BY GILZHAR ALIEF</span></span>
+    <button class="nav-btn active" onclick="showPage('heroes',this)">🗡️ Heroes</button>
+    <button class="nav-btn" onclick="showPage('counter',this)">🎯 Counter</button>
+    <button class="nav-btn" onclick="showPage('quiz',this)">🗺️ Map Quiz</button>
+    <button class="nav-btn" onclick="showPage('timer',this)">⏱️ Timer</button>
+    <div class="nav-right">
+      <span class="user-info" id="user-display">👤</span>
+      <button class="btn-danger" onclick="doLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- HEROES PAGE -->
+  <div id="page-heroes" class="page active">
+    <h2 style="color:#f1f5f9;margin-bottom:4px">Hero Database <span style="color:var(--muted);font-size:16px" id="hero-count"></span></h2>
+    <p style="color:var(--muted);margin-bottom:16px;font-size:14px">Tap hero untuk build guide & counter pick · <span style="color:var(--gold);font-weight:700">Season 41 "Scarlet Embers" · Patch 2.1.88</span></p>
+    <div id="patch-banner"></div>
+    <div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+      <input id="hero-search" placeholder="🔍 Cari hero..." style="max-width:240px" oninput="renderHeroes()">
+    </div>
+    <div class="role-filters" id="role-filters"></div>
+    <div class="hero-grid" id="hero-grid"></div>
+  </div>
+
+  <!-- COUNTER PAGE -->
+  <div id="page-counter" class="page">
+    <h2 style="color:#f1f5f9;margin-bottom:4px">⚡ Smart Counter Advisor</h2>
+    <p style="color:var(--muted);margin-bottom:16px;font-size:14px">Isi 5 hero musuh → pilih lane & hero kamu → dapat rekomendasi counter + <b style="color:#22d3ee">build item adaptif</b> khusus lawan komposisi musuh tersebut 🎯</p>
+
+    <!-- STEP 1: ENEMY DRAFT -->
+    <div class="card" style="margin-bottom:12px;border-color:#ef444433">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+        <div style="font-size:12px;color:#ef4444;font-weight:800;text-transform:uppercase;letter-spacing:1px">⚔️ Step 1 — Hero Musuh (max 5)</div>
+        <div id="draft-progress-label" style="font-size:11px;color:var(--muted);font-weight:700">0/5 dipilih</div>
+      </div>
+      <div id="enemy-picks" class="draft-slots" style="margin-bottom:12px"></div>
+      <input id="counter-search" placeholder="🔍 Ketik nama hero musuh..." style="width:100%;margin-bottom:10px" oninput="renderCounterSearch()">
+      <div class="search-results" id="counter-search-results"></div>
+    </div>
+
+    <!-- STEP 2: MY LANE + MY HERO -->
+    <div class="card" style="margin-bottom:12px;border-color:#f59e0b33">
+      <div style="font-size:12px;color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">🏅 Step 2 — Lane & Hero Kamu</div>
+      <div style="margin-bottom:10px">
+        <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px;letter-spacing:.5px">LANE KAMU DI MATCH INI</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap" id="my-lane-btns">
+          <button class="lane-btn active" onclick="setMyLane('gold',this)">🏹 Gold</button>
+          <button class="lane-btn" onclick="setMyLane('exp',this)">🛡️ EXP</button>
+          <button class="lane-btn" onclick="setMyLane('mid',this)">🔮 Mid</button>
+          <button class="lane-btn" onclick="setMyLane('jungle',this)">🌿 Jungle</button>
+          <button class="lane-btn" onclick="setMyLane('roam',this)">⚓ Roam</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:6px;letter-spacing:.5px">HERO YANG KAMU PAKAI (opsional — buat build adaptif)</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="my-hero-search" placeholder="🔍 Cari hero kamu..." style="flex:1;min-width:160px" oninput="renderMyHeroSearch()">
+          <div id="my-hero-selected" style="display:none;background:#f59e0b22;border:1px solid #f59e0b55;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;color:#fbbf24;cursor:pointer" onclick="clearMyHero()">
+            <span id="my-hero-selected-text"></span> <span style="color:var(--muted)">✕</span>
+          </div>
+        </div>
+        <div class="search-results" id="my-hero-search-results" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div id="draft-hint"></div>
+    <div id="counter-result"></div>
+
+    <div id="counter-empty" style="text-align:center;padding:40px;color:var(--muted)">
+      <div style="font-size:48px;margin-bottom:12px">🎯</div>
+      <p>Isi hero musuh di Step 1, pilih lane & hero kamu di Step 2 — langsung dapat counter pick + build item adaptif!</p>
+    </div>
+  </div>
+
+  <!-- QUIZ PAGE -->
+  <div id="page-quiz" class="page">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h2 style="color:#f1f5f9">Map Awareness Quiz</h2>
+      <span style="color:var(--gold);font-weight:700" id="quiz-score-display">1/10 • Score: 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="quiz-progress" style="width:10%"></div></div>
+    <div class="card" style="max-width:600px;margin:0 auto" id="quiz-card">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <!-- TIMER PAGE -->
+  <div id="page-timer" class="page">
+    <h2 style="color:#f1f5f9;margin-bottom:4px">Objective Timer</h2>
+    <p style="color:var(--muted);margin-bottom:24px;font-size:14px">Track Lord, Turtle & Buff spawn secara realtime</p>
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:24px;flex-wrap:wrap">
+      <div class="timer-big">
+        <div class="timer-num" id="timer-display">00:00</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">GAME TIME</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="toggleTimer()" id="timer-btn" style="font-size:18px;padding:14px 24px">▶ Start</button>
+        <button class="btn-sec" onclick="resetTimer()" style="padding:14px 20px;font-size:18px">↺</button>
+        <button class="btn-sec" onclick="adjustTime(-10)" style="padding:10px 14px">-10s</button>
+        <button class="btn-sec" onclick="adjustTime(10)" style="padding:10px 14px">+10s</button>
+      </div>
+    </div>
+    <div id="timer-alerts" style="margin-bottom:20px"></div>
+    <div class="obj-grid" id="obj-grid"></div>
+  </div>
+</div>
+
+<!-- HERO MODAL -->
+<div id="hero-modal" class="modal-overlay" style="display:none" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()" id="modal-content"></div>
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const HEROES = [
+  {id:1,name:"Franco",role:"Tank",specialty:"Crowd Control",img:"🪝",counters:["Squishy carries","Alucard","Zilong","Layla","Isolated heroes"],counteredBy:["Diggie","Vale","Kagura","Chip","Purify spell"],build:["Tough Boots","Dominance Ice","Antique Cuirass","Immortality","Cursed Helmet","Oracle"],tips:"Hook enemies into your tower — hook is your only engage, make it count. Silence ult on the fed enemy carry first. Stay in bushes for surprise hooks. Diggie ult and Chip portal completely negate your kit."},
+  {id:2,name:"Johnson",role:"Tank",specialty:"Initiator",img:"🚗",counters:["Marksman","Mage","Support"],counteredBy:["Paquito","Chou","Jawhead"],build:["Courage Mask","Dominance Ice","Immortality","Antique Cuirass","Blade Armor","Oracle"],tips:"Drive into backline marksman. Time ult with your team."},
+  {id:3,name:"Tigreal",role:"Tank",specialty:"Crowd Control",img:"⚔️",counters:["Clustered enemies","Low mobility heroes"],counteredBy:["Diggie","Valir","Athena"],build:["Courage Mask","Dominance Ice","Antique Cuirass","Immortality","Oracle","Cursed Helmet"],tips:"Pull enemies together then ult. Combo with AOE mages."},
+  {id:4,name:"Khufra",role:"Tank",specialty:"Crowd Control",img:"🧿",counters:["Dash heroes","Fanny","Ling","Joy","Lancelot","Benedetta"],counteredBy:["Diggie","Atlas","Valir","Chip"],build:["Tough Boots","Dominance Ice","Antique Cuirass","Oracle","Immortality","Cursed Helmet"],tips:"Ball (S2) blocks ALL dash skills — the hardest counter to Fanny and Ling in the game. S1 knocks enemies into walls. Ult keeps enemies in tight space. Easiest roam to learn."},
+  {id:5,name:"Atlas",role:"Tank",specialty:"Crowd Control",img:"⚓",counters:["Grouped enemies","Teamfight","Squishy backlines"],counteredBy:["Diggie","Purify","Franco","Chip"],build:["Tough Boots","Dominance Ice","Oracle","Antique Cuirass","Immortality","Cursed Helmet"],tips:"Ult chains ALL enemies across huge range. Pre-stack Ultimate with S1+S2 before casting. Combo with global ults like Kagura, Pharsa. Diggie ult completely cancels your chain."},
+  {id:6,name:"Akai",role:"Tank",specialty:"Crowd Control",img:"🐼",counters:["Melee heroes","Turtle fights"],counteredBy:["Diggie","Valir","Lunox"],build:["Courage Mask","Antique Cuirass","Dominance Ice","Immortality","Oracle","Cursed Helmet"],tips:"Spin enemies into walls. Great in small corridors."},
+  {id:7,name:"Grock",role:"Tank",specialty:"Initiator",img:"🪨",counters:["Lane bullies","Squishy mages"],counteredBy:["Diggie","High mobility","Esmeralda"],build:["Dominance Ice","Cursed Helmet","Antique Cuirass","Immortality","Blade Armor","Oracle"],tips:"Best near walls. Passive gives huge stats near terrain."},
+  {id:8,name:"Uranus",role:"Tank",specialty:"Regen",img:"🌀",counters:["Sustained damage dealers","Split pushers"],counteredBy:["Sea Halberd","Necklace of Durance","Burst mages"],build:["Cursed Helmet","Oracle","Antique Cuirass","Dominance Ice","Immortality","Blood Wings"],tips:"Stacks regen extremely fast in fights. Unkillable mid-game."},
+  {id:9,name:"Chou",role:"Fighter",specialty:"Crowd Control",img:"🥊",counters:["Squishy heroes","Low CC resistance","Marksmen"],counteredBy:["Esmeralda","Jawhead","Kaja","Phoveus"],build:["Hunter Strike","Blade of Despair","War Axe","Immortality","Queen's Wings","Malefic Roar"],tips:"S1→S2 knockback then ihou kick combo. Use ult to kick enemies into your turret or backline. Purify won't save enemies with proper timing. Very high skill cap — watch pro replays."},
+  {id:10,name:"Paquito",role:"Fighter",specialty:"Burst",img:"🥊",counters:["Squishy heroes","Tanks in late game"],counteredBy:["Esmeralda","Kaja","CC heavy"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Stack champ belt to 4 then burst. Combo S1→S2→Basic→S3."},
+  {id:11,name:"Badang",role:"Fighter",specialty:"Crowd Control",img:"💨",counters:["Squishy enemies","Near walls"],counteredBy:["High mobility","Esmeralda","Long range"],build:["War Axe","Hunter Strike","Blade of Despair","Immortality","Queen's Wings","Malefic Roar"],tips:"Always fight near walls. S3 stun needs wall to bounce."},
+  {id:12,name:"Aldous",role:"Fighter",specialty:"Burst/Chase",img:"👊",counters:["Late game squishy","Fed targets"],counteredBy:["Early game burst","Diggie","Franco"],build:["Endless Battle","Blade of Despair","Immortality","Queen's Wings","Hunter Strike","Malefic Roar"],tips:"Farm stacks early (200+). Late game 1v5 potential."},
+  {id:13,name:"Dyrroth",role:"Fighter",specialty:"Burst",img:"👿",counters:["Tanks","Shield heroes"],counteredBy:["CC heavy teams","Esmeralda","Kaja"],build:["War Axe","Blade of Despair","Malefic Roar","Hunter Strike","Immortality","Queen's Wings"],tips:"S2 halves enemy defense. Great vs armor stacking tanks."},
+  {id:14,name:"Lapu-Lapu",role:"Fighter",specialty:"AoE/Buff",img:"⚔️",counters:["Grouped enemies","Tanks"],counteredBy:["Burst mage","Long range","CC heavy"],build:["War Axe","Hunter Strike","Blade of Despair","Immortality","Queen's Wings","Malefic Roar"],tips:"Transform then spam AOE. Best in teamfight."},
+  {id:15,name:"X.Borg",role:"Fighter",specialty:"AoE/Sustain",img:"🔥",counters:["Grouped enemies","Low burst"],counteredBy:["High burst","CC","Diggie"],build:["War Axe","Glowing Wand","Necklace of Durance","Immortality","Oracle","Dominance Ice"],tips:"Die in firaga then revive. Armor strip from S1 is huge."},
+  {id:16,name:"Fredrinn",role:"Fighter",specialty:"AoE Burst",img:"💎",counters:["Burst heroes","Marksman"],counteredBy:["Diggie","High mobility","True damage"],build:["Courage Mask","Antique Cuirass","Oracle","Dominance Ice","Immortality","Blade Armor"],tips:"Collect combo points then burst ult. Unkillable with stacks."},
+  {id:17,name:"Fanny",role:"Assassin",specialty:"Chase/Burst",img:"🪁",counters:["Squishy backline","Low CC teams","No-dash-block heroes"],counteredBy:["Khufra","Franco","CC teams","Lolita","Chip"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Athena's Shield"],tips:"Wire mastery is the core skill — practice in training mode daily. Blue buff is mandatory. Memorize wall angles. Cancel ult by recasting. Hard counter: Khufra ball blocks ALL cables."},
+  {id:18,name:"Lancelot",role:"Assassin",specialty:"Burst/Mobility",img:"🗡️",counters:["Squishy mages","Marksman"],counteredBy:["CC teams","Esmeralda","Franco"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Endless Battle","Queen's Wings"],tips:"Immune during S2. Gap close with S1. Dance through skills."},
+  {id:19,name:"Gusion",role:"Assassin",specialty:"Burst",img:"🎭",counters:["Squishy heroes","Grouped squishies"],counteredBy:["CC teams","Esmeralda","Franco"],build:["Calamity Reaper","Clock of Destiny","Concentrated Energy","Holy Crystal","Blood Wings","Immortality"],tips:"S1→S2→AA→S2 return combo. Rapid dagger hits = massive burst."},
+  {id:20,name:"Hayabusa",role:"Assassin",specialty:"Single Target",img:"🌑",counters:["Squishy carries","Isolated targets"],counteredBy:["CC teams","Esmeralda","Valir"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Endless Battle"],tips:"Shadow stack to 4 then ult. Chase with S3 to teleport."},
+  {id:21,name:"Ling",role:"Assassin",specialty:"Mobility/Burst",img:"🍃",counters:["Squishy backline","Low vision teams","Grouped enemies"],counteredBy:["Khufra","Popol and Kupa","CC teams","Chip"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Endless Battle"],tips:"Jump between walls to generate energy. Ult makes invincible + AOE knock up. Popol's traps reveal & block wall dashes. Khufra ball hard counters every jump."},
+  {id:22,name:"Benedetta",role:"Assassin",specialty:"Burst/Sustain",img:"🌸",counters:["CC users","Slow heroes"],counteredBy:["True damage","Burst mage","Franco"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Brute Force"],tips:"S1 counters CC with sprint. Stack S1 charge before fights."},
+  {id:23,name:"Aamon",role:"Assassin",specialty:"Burst/Stealth",img:"🌙",counters:["Squishy heroes","Low CC teams"],counteredBy:["Khufra","True damage","Franco"],build:["Calamity Reaper","Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings"],tips:"Invisible during shard collect. Chain shards for max damage."},
+  {id:24,name:"Joy",role:"Assassin",specialty:"Burst/Untargetable",img:"⚡",counters:["Squishy heroes","CC teams (immune during ult)"],counteredBy:["True damage","Anti-heal"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Clock of Destiny"],tips:"Untargetable during rhythm combo. Perfect the timing for max damage."},
+  {id:25,name:"Kagura",role:"Mage",specialty:"Burst/Poke",img:"☂️",counters:["Low mobility","Squishy tanks"],counteredBy:["High burst","Franco","Lancelot"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Manage umbrella position. S1+S3 purifies CC. High skill cap."},
+  {id:26,name:"Lunox",role:"Mage",specialty:"Burst/Sustain",img:"✨",counters:["Sustained fighters","Tanks"],counteredBy:["High burst","Lancelot","Gusion"],build:["Clock of Destiny","Concentrated Energy","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Balance Order/Chaos for passive sustain. Ult makes invincible."},
+  {id:27,name:"Lylia",role:"Mage",specialty:"Poke/Burst",img:"🟢",counters:["Low mobility","Frontline tanks"],counteredBy:["High burst","Franco","Bane"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Concentrated Energy"],tips:"Bomb stacking = massive damage. Ult resets position to safety."},
+  {id:28,name:"Pharsa",role:"Mage",specialty:"Long Range Poke",img:"🦅",counters:["Grouped enemies","Low mobility"],counteredBy:["High mobility","Franco","Assassins"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Transform for escape. Ult rain from max range is devastating."},
+  {id:29,name:"Vale",role:"Mage",specialty:"Burst/CC",img:"💨",counters:["Grouped enemies","Tanks"],counteredBy:["High burst","Franco","High mobility"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Choose upgrades based on enemy comp. Knockup then burst."},
+  {id:30,name:"Esmeralda",role:"Mage",specialty:"Shield/Sustain",img:"💚",counters:["Shield heroes","Fighters"],counteredBy:["True damage","Burst mage","Sea Halberd"],build:["Calamity Reaper","Concentrated Energy","Holy Crystal","Oracle","Immortality","Divine Glaive"],tips:"Consumes shields — go into Shields users. Hard to kill."},
+  {id:31,name:"Yve",role:"Mage",specialty:"AoE Poke",img:"🪐",counters:["Grouped enemies","Slow teams"],counteredBy:["High mobility","Franco","Assassins"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Control ult grid placement. Zone enemies off objectives."},
+  {id:32,name:"Xavier",role:"Mage",specialty:"Global/Poke",img:"🔮",counters:["Low mobility","Squishy"],counteredBy:["High mobility","Assassins","Franco"],build:["Clock of Destiny","Holy Crystal","Divine Glaive","Blood Wings","Immortality","Enchanted Talisman"],tips:"Ult goes through walls globally. Stack passive for damage bonus."},
+  {id:33,name:"Beatrix",role:"Marksman",specialty:"Burst/Poke",img:"🔫",counters:["All range","Tanks (with Nibiru sniper)","Squishy heroes"],counteredBy:["Lolita (blocks all bullets)","Franco","Khufra","Fanny","Saber"],build:["Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Wind of Nature","Immortality"],tips:"Switch guns based on range: Nibiru sniper for long poke, Wesker shotgun for point-blank burst, Bennett machine gun for sustained DPS. Lolita's shield blocks ALL your projectiles — never fight her alone."},
+  {id:34,name:"Brody",role:"Marksman",specialty:"Burst",img:"🎯",counters:["Tanks","High HP heroes"],counteredBy:["Assassins","Lancelot","Gusion"],build:["Endless Battle","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Immortality"],tips:"Stack marks for true damage. S1 is great poke tool."},
+  {id:35,name:"Melissa",role:"Marksman",specialty:"Anti-melee/DPS",img:"🧵",counters:["Melee heroes","Assassins"],counteredBy:["Long range","Mages","Franco"],build:["Corrosion Scythe","Wind of Nature","Blade of Despair","Malefic Roar","Berserker's Fury","Immortality"],tips:"Ult blocks melee from attacking you. Great 1v1 against fighters."},
+  {id:36,name:"Moskov",role:"Marksman",specialty:"Poke/Wallhit",img:"⛏️",counters:["Heroes near walls","Tanks"],counteredBy:["Assassins","High mobility","Franco"],build:["Endless Battle","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Immortality"],tips:"Spear pierces multiple enemies. Pin enemies to wall for stun."},
+  {id:37,name:"Karrie",role:"Marksman",specialty:"Anti-tank",img:"⭐",counters:["High HP tanks","Shield users"],counteredBy:["Assassins","Franco","CC heavy"],build:["Corrosion Scythe","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Wind of Nature"],tips:"Best vs tanky teams. True damage per light wheel."},
+  {id:38,name:"Clint",role:"Marksman",specialty:"Poke/Burst",img:"🤠",counters:["Squishy heroes","Low armor"],counteredBy:["Assassins","High mobility","Franco"],build:["Endless Battle","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Immortality"],tips:"S1 then basic attack for passive. Strong early game bully."},
+  {id:39,name:"Estes",role:"Support",specialty:"Healing",img:"💙",counters:["Sustained damage teams","Physical DPS teams","Dive comps"],counteredBy:["Necklace of Durance","Sea Halberd","Bane","Anti-heal"],build:["Magic Boots","Oracle","Fleeting Time","Immortality","Necklace of Durance","Enchanted Talisman"],tips:"Chain link to your hypercarry for constant healing. Anti-heal items like Sea Halberd or NeoD hard counter you — tell your team to expect this. Ult provides burst heal + speed to entire team in team fights."},
+  {id:40,name:"Angela",role:"Support",specialty:"Healing/Shield",img:"💗",counters:["Burst assassins vs carry","Dive comps","Physical teams"],counteredBy:["Anti-heal","True damage","Atlas","Chip"],build:["Magic Boots","Fleeting Time","Oracle","Immortality","Necklace of Durance","Glowing Wand"],tips:"Ult teleports you into your carry anywhere on map — always attach to the fed carry before teamfights. S1 Love Waves slow and tether enemies. Chip and Atlas can still displace your carry out of range."},
+  {id:41,name:"Rafaela",role:"Support",specialty:"Healing/Poke",img:"👼",counters:["Slow melee teams","Low HP teams","Physical teams"],counteredBy:["Anti-heal","High burst","Diggie"],build:["Magic Boots","Oracle","Fleeting Time","Immortality","Necklace of Durance","Dominance Ice"],tips:"Holy light poke does decent early damage. Speed boost ult helps team reposition or chase. Low skill floor but outclassed by Angela/Mathilda at high rank."},
+  {id:42,name:"Diggie",role:"Support",specialty:"Anti-CC",img:"⏰",counters:["CC heavy teams","Atlas","Franco","Johnson","Khufra","Tigreal"],counteredBy:["High burst","True damage","Anti-shield"],build:["Magic Boots","Fleeting Time","Oracle","Immortality","Necklace of Durance","Antique Cuirass"],tips:"Ult removes ALL crowd control from your entire team — the hardest counter to Atlas/Johnson/Franco. Time bombs for zone control. Essential ban target when enemy has multi-CC ult team."},
+  {id:43,name:"Mathilda",role:"Support",specialty:"Roam/Carrier",img:"🌿",counters:["Slow enemies","Low mobility teams","Ranged squishies"],counteredBy:["Anti-heal","CC chains","Franco"],build:["Magic Boots","Fleeting Time","Oracle","Immortality","Necklace of Durance","Dominance Ice"],tips:"S1 wisp stack damage scales. Ult carries your ally and launches them toward a target — use to save or engage. Mobile roamer, great for fast rotations and setting up kills."},
+  {id:44,name:"Floryn",role:"Support",specialty:"Global Healing",img:"🌻",counters:["Sustained damage comps","Poke-heavy teams","Physical DPS"],counteredBy:["Anti-heal","High burst","True damage"],build:["Magic Boots","Oracle","Fleeting Time","Immortality","Necklace of Durance","Glowing Wand"],tips:"Give Dew Lantern to your hypercarry for bonus HP. Ult heals ALL allies globally — cast before big teamfights. Great passive scaling means she's strong in late-game compositions."},
+  // Marksmen
+  {id:45,name:"Granger",role:"Marksman",specialty:"Burst/Poke",img:"🎻",counters:["Squishy heroes","Low mobility"],counteredBy:["Assassins","Franco","Khufra"],build:["Endless Battle","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Wind of Nature"],tips:"6 bullets per reload — last bullet deals true damage. Kite with S2. Deadly poke phase."},
+  {id:46,name:"Lesley",role:"Marksman",specialty:"Poke/Burst",img:"🎩",counters:["Squishy heroes","Long range poke"],counteredBy:["Assassins","Franco","High mobility"],build:["Endless Battle","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Immortality"],tips:"Stealth passive for crit boost. S1 for mobility escape. Ult to chase or finish low HP targets."},
+  {id:47,name:"Natan",role:"Marksman",specialty:"DPS/Clone",img:"🌀",counters:["Tanks","Grouped enemies"],counteredBy:["Assassins","Franco","CC heavy"],build:["Corrosion Scythe","Blade of Despair","Malefic Roar","Berserker's Fury","Wind of Nature","Immortality"],tips:"Ult clone mirrors your attacks. Stack attack speed for double DPS output from clone."},
+  {id:48,name:"Yi Sun-shin",role:"Marksman",specialty:"Poke/Global",img:"⚓",counters:["Squishy heroes","Low HP targets"],counteredBy:["Assassins","Franco","Khufra"],build:["Corrosion Scythe","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Immortality"],tips:"Ult reveals and damages all enemies globally. Switch melee/ranged based on range to target."},
+  {id:49,name:"Miya",role:"Marksman",specialty:"DPS/Late Game",img:"🏹",counters:["Tanks","High HP heroes"],counteredBy:["Assassins","Franco","CC heavy"],build:["Corrosion Scythe","Wind of Nature","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom"],tips:"Ult makes untargetable and resets position. Best late game carry with attack speed stacking."},
+  {id:50,name:"Layla",role:"Marksman",specialty:"Long Range DPS",img:"🔮",counters:["Low mobility","Tanks"],counteredBy:["Assassins","Franco","High mobility"],build:["Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Endless Battle","Immortality"],tips:"Max range passive = max damage bonus. Always stay at maximum range. Safe beginner pick."},
+  {id:51,name:"Hanabi",role:"Marksman",specialty:"Anti-CC/DPS",img:"🌸",counters:["CC heavy teams","Grouped enemies"],counteredBy:["Assassins","True damage","Long range"],build:["Corrosion Scythe","Wind of Nature","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom"],tips:"S2 reflects all CC — immune during it. Bouncing basic attacks shred grouped enemies."},
+  {id:52,name:"Claude",role:"Marksman",specialty:"DPS/Mobility",img:"🐒",counters:["Grouped enemies","Low mobility"],counteredBy:["Assassins","Franco","Burst mage"],build:["Corrosion Scythe","Blade of Despair","Wind of Nature","Malefic Roar","Berserker's Fury","Immortality"],tips:"Swap position with Dexter for reposition. Ult rapidly hits all nearby enemies."},
+  {id:53,name:"Popol and Kupa",role:"Marksman",specialty:"Poke/Vision",img:"🐺",counters:["Ling","Jungle-heavy teams","Low mobility"],counteredBy:["Assassins","Franco","AOE mage"],build:["Corrosion Scythe","Blade of Despair","Malefic Roar","Berserker's Fury","Wind of Nature","Immortality"],tips:"Kupa traps hard counter wall-jumping heroes like Ling. Set traps near objectives for vision."},
+  {id:54,name:"Roger",role:"Marksman",specialty:"Hybrid/Chase",img:"🐺",counters:["Squishy heroes","Low HP targets"],counteredBy:["CC heavy","Franco","Tank heavy"],build:["Endless Battle","Blade of Despair","Malefic Roar","Hunter Strike","Immortality","Queen's Wings"],tips:"Ranged poke in human form then transform to wolf for chase and execute. S3 wolf slows."},
+  {id:55,name:"Irithel",role:"Marksman",specialty:"Mobile DPS",img:"🐆",counters:["Tanks","Grouped enemies"],counteredBy:["Assassins","Franco","High mobility"],build:["Corrosion Scythe","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Wind of Nature"],tips:"Can attack while moving — unique trait. S3 knockback for self-peel. S1 slows enemies."},
+  {id:56,name:"Kimmy",role:"Marksman",specialty:"Hybrid Magic/Physical",img:"🧪",counters:["Low mobility","Tanks"],counteredBy:["High burst","Assassins","Franco"],build:["Endless Battle","Holy Crystal","Genius Wand","Divine Glaive","Blade of Despair","Immortality"],tips:"Uses energy — no mana issues. Hybrid magic+physical damage. Move while attacking freely."},
+  {id:57,name:"Wanwan",role:"Marksman",specialty:"Anti-Shield/Untargetable",img:"🎯",counters:["Shield heroes","Squishy carries"],counteredBy:["CC teams","Franco","Khufra"],build:["Corrosion Scythe","Wind of Nature","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom"],tips:"Hit all 4 weakpoints then ult for untargetable DPS. Completely immune to CC during ult."},
+  {id:58,name:"Bruno",role:"Marksman",specialty:"DPS/Critical",img:"⚽",counters:["Tanks","High HP heroes"],counteredBy:["Assassins","Franco","CC heavy"],build:["Corrosion Scythe","Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Wind of Nature"],tips:"Ball passing with teammates for extra crits. S2 gives mobility. Passive reduces skill CD."},
+  {id:59,name:"Hanzo",role:"Marksman",specialty:"Global/Demon Form",img:"👺",counters:["Objectives","Squishy targets globally"],counteredBy:["Assassins near body","Franco","Khufra"],build:["Blade of Despair","Malefic Roar","Berserker's Fury","Scarlet Phantom","Wind of Nature","Immortality"],tips:"Body stays still during ult — protect it. Demon form for global map pressure and objectives."},
+  // Fighters
+  {id:60,name:"Zilong",role:"Fighter",specialty:"Chase/Single Target",img:"🐉",counters:["Squishy heroes","Isolated targets"],counteredBy:["CC heavy","Esmeralda","Tank heavy"],build:["Hunter Strike","Blade of Despair","Malefic Roar","Immortality","Queen's Wings","War Axe"],tips:"Ult removes all debuffs and boosts movement speed. Triple spear hits deal massive burst."},
+  {id:61,name:"Alucard",role:"Fighter",specialty:"Lifesteal/Sustain",img:"🧛",counters:["No-CC teams","Squishy heroes"],counteredBy:["CC heavy","Esmeralda","Necklace of Durance"],build:["Endless Battle","Blade of Despair","Malefic Roar","Immortality","Queen's Wings","Haas's Claws"],tips:"Max lifesteal = virtually unkillable 1v1. Ult locks onto target. Anti-heal hard counters."},
+  {id:62,name:"Guinevere",role:"Fighter",specialty:"Burst/Airborne",img:"👑",counters:["Squishy heroes","Low mobility"],counteredBy:["Diggie","CC immunity","True damage"],build:["Calamity Reaper","Holy Crystal","Divine Glaive","Immortality","Blood Wings","Genius Wand"],tips:"S2 airborne then ult for massive combo. Diggie ult completely shuts you down."},
+  {id:63,name:"Ruby",role:"Fighter",specialty:"CC/Lifesteal",img:"🌹",counters:["Melee heroes","Teamfight"],counteredBy:["Anti-heal","High burst","Burst mage"],build:["War Axe","Endless Battle","Immortality","Queen's Wings","Haas's Claws","Brute Force"],tips:"Chain CC entire enemy team with S1+S2+S3. Lifesteal during all skills is massive."},
+  {id:64,name:"Jawhead",role:"Fighter",specialty:"Initiator/Throw",img:"🤖",counters:["Squishy heroes","Single targets"],counteredBy:["CC heavy","Esmeralda","High burst"],build:["Hunter Strike","Blade of Despair","Immortality","Queen's Wings","War Axe","Malefic Roar"],tips:"Throw ally into enemy team or throw enemy into your team. S1 locks onto target."},
+  {id:65,name:"Silvanna",role:"Fighter",specialty:"Burst/Prison",img:"🌀",counters:["Single targets","Squishy heroes"],counteredBy:["Diggie","High mobility","CC immunity"],build:["Calamity Reaper","Holy Crystal","Divine Glaive","Immortality","Blood Wings","Genius Wand"],tips:"Ult creates circular prison — traps you and enemy. Combo S2→S1 for max burst inside."},
+  {id:66,name:"Thamuz",role:"Fighter",specialty:"Sustain/AoE",img:"😈",counters:["Grouped enemies","Tanks"],counteredBy:["Kite heavy","Anti-heal","High mobility"],build:["War Axe","Endless Battle","Blade of Despair","Immortality","Queen's Wings","Malefic Roar"],tips:"AoE scythe drain = massive sustain in teamfight. Best against clumped-up enemies."},
+  {id:67,name:"Masha",role:"Fighter",specialty:"Anti-Shield/Split Push",img:"🐻",counters:["Shield users","Turrets","Split push"],counteredBy:["CC heavy","Anti-heal","Burst"],build:["War Axe","Blade of Despair","Malefic Roar","Immortality","Queen's Wings","Hunter Strike"],tips:"Three HP bars = incredibly tanky. S2 removes all shields instantly. Fastest turret destroyer."},
+  {id:68,name:"Sun",role:"Fighter",specialty:"Split Push/Clone",img:"🌞",counters:["Tanks","Objectives","Split push"],counteredBy:["AOE CC","High burst","Franco"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Clones confuse enemies and split their focus. S3 buffs all clones simultaneously."},
+  {id:69,name:"Khaleed",role:"Fighter",specialty:"Sustain/Desert Power",img:"🏜️",counters:["Tanks","Grouped enemies"],counteredBy:["CC heavy","Kite heavy","Anti-heal"],build:["War Axe","Blade of Despair","Malefic Roar","Immortality","Queen's Wings","Hunter Strike"],tips:"Sand regen heals passively from terrain. Ult interrupts all channels. Great frontline fighter."},
+  {id:70,name:"Baxia",role:"Tank",specialty:"Anti-Regen",img:"🐢",counters:["Regen heroes","Estes","Uranus"],counteredBy:["High burst","True damage","CC heavy"],build:["Courage Mask","Cursed Helmet","Dominance Ice","Antique Cuirass","Immortality","Oracle"],tips:"Passive reduces ALL enemy regen/heal by 50%. Ball roll AOE counters grouped enemies."},
+  {id:71,name:"Terizla",role:"Fighter",specialty:"CC/Execute",img:"⚒️",counters:["High HP heroes","Grouped enemies"],counteredBy:["High mobility","Kite heavy","True damage"],build:["War Axe","Blade of Despair","Malefic Roar","Immortality","Queen's Wings","Hunter Strike"],tips:"Slower but massive damage. Skills deal % max HP damage — shreds tanks."},
+  {id:72,name:"Yu Zhong",role:"Fighter",specialty:"Sustain/Dragon",img:"🐲",counters:["Squishy heroes","Sustained damage"],counteredBy:["Anti-heal","CC heavy","True damage"],build:["War Axe","Blade of Despair","Malefic Roar","Immortality","Queen's Wings","Hunter Strike"],tips:"Black dragon transform is untargetable. Lifesteal while in dragon form. Hard to kill mid-game."},
+  {id:73,name:"Carmilla",role:"Tank",specialty:"Link/CC",img:"🧛‍♀️",counters:["Grouped enemies","Sustained fights"],counteredBy:["High mobility","Spread teams","True damage"],build:["Courage Mask","Oracle","Dominance Ice","Antique Cuirass","Immortality","Blade Armor"],tips:"Link chains — damage to one spreads to linked enemies. Synergizes with Cecilion ult."},
+  // Mages
+  {id:74,name:"Eudora",role:"Mage",specialty:"Burst/Chain",img:"⚡",counters:["Squishy heroes","Low MR"],counteredBy:["High mobility","Assassins","Franco"],build:["Clock of Destiny","Holy Crystal","Divine Glaive","Blood Wings","Immortality","Genius Wand"],tips:"Full combo one-shots squishies. S1→Basic Attack→S2→Ult for max burst chain."},
+  {id:75,name:"Aurora",role:"Mage",specialty:"Burst/Freeze",img:"❄️",counters:["Low mobility","Grouped enemies"],counteredBy:["High mobility","Assassins","Franco"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Stack frost charges for free freeze proc. Ult freezes then burst with S1+S2 combo."},
+  {id:76,name:"Cyclops",role:"Mage",specialty:"Poke/CDR",img:"👁️",counters:["Low mobility","Squishy heroes"],counteredBy:["High burst","Assassins","Franco"],build:["Calamity Reaper","Clock of Destiny","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Each skill hit reduces cooldowns. Spam skills nonstop for maximum poke damage."},
+  {id:77,name:"Odette",role:"Mage",specialty:"AoE Channel",img:"🦢",counters:["Grouped enemies","Low CC teams"],counteredBy:["CC interrupts","Diggie","High mobility"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Ult channels massive AOE swan lake. Needs peel to be effective. S1 links enemies."},
+  {id:78,name:"Gord",role:"Mage",specialty:"Poke/Channel",img:"🔵",counters:["Low mobility","Grouped enemies"],counteredBy:["High mobility","Assassins","Franco"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Mystic projectile pierces multiple enemies. Ult channel deals huge damage if uninterrupted."},
+  {id:79,name:"Harley",role:"Mage",specialty:"Burst/Mobile",img:"🎩",counters:["Squishy heroes","Low mobility"],counteredBy:["CC heavy","Esmeralda","Franco"],build:["Arcane Boots","Clock of Destiny","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Hat throw marks enemy for amplified damage. Teleport back to hat for escape."},
+  {id:80,name:"Vexana",role:"Mage",specialty:"Burst/Puppet",img:"🧿",counters:["Squishy heroes","Low HP targets"],counteredBy:["High mobility","Assassins","Franco"],build:["Clock of Destiny","Holy Crystal","Divine Glaive","Blood Wings","Immortality","Genius Wand"],tips:"Ult creates powerful puppet of killed enemy. Mark target then burst full combo."},
+  {id:81,name:"Zhask",role:"Mage",specialty:"Zone/Turret",img:"👾",counters:["Low mobility","Zone fights"],counteredBy:["High mobility","Assassins","True damage"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Nightmaric Spawn turret deals massive damage. Merge with turret in ult for godlike power."},
+  {id:82,name:"Chang'e",role:"Mage",specialty:"Poke/AoE",img:"🌙",counters:["Grouped enemies","Low mobility"],counteredBy:["High mobility","Assassins","Franco"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Sticker reduces enemy MR. Ult follows you continuously — keep moving."},
+  {id:83,name:"Cecilion",role:"Mage",specialty:"Scaling/Burst",img:"🦇",counters:["Low mobility","Late game teamfight"],counteredBy:["Early burst","Assassins","Franco"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Stack passive for infinite AP scaling. Pair with Carmilla for broken ult synergy."},
+  {id:84,name:"Valentina",role:"Mage",specialty:"Ult Copy",img:"🌿",counters:["Ult-dependent heroes","Aldous","Karina"],counteredBy:["Non-ult reliant teams","Assassins","Franco"],build:["Clock of Destiny","Holy Crystal","Divine Glaive","Blood Wings","Immortality","Genius Wand"],tips:"Copy enemy ult with your ult. Best vs heroes with powerful ults like Aldous, Atlas."},
+  {id:85,name:"Novaria",role:"Mage",specialty:"Poke/Slow",img:"🔷",counters:["Low mobility","Squishy heroes"],counteredBy:["High mobility","Assassins","Franco"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Slow ball + dash for repositioning. Ult deals massive burst on marked enemies from long range."},
+  {id:86,name:"Nana",role:"Mage",specialty:"CC/Support Mage",img:"🐱",counters:["Melee heavy","Low mobility"],counteredBy:["Long range","Assassins","True damage"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Transform enemies into Molina restricts them. Passive revive once per fight — very forgiving."},
+  {id:87,name:"Alice",role:"Mage",specialty:"Sustain/Drain",img:"🩸",counters:["Grouped enemies","Sustained fights"],counteredBy:["Anti-heal","High burst","Assassins"],build:["Calamity Reaper","Clock of Destiny","Holy Crystal","Concentrated Energy","Blood Wings","Immortality"],tips:"Ult drains HP from all nearby enemies simultaneously. Collect orbs to power up ult drain."},
+  {id:88,name:"Kadita",role:"Mage",specialty:"Burst/Cleanse",img:"🌊",counters:["CC heavy teams","Melee heavy"],counteredBy:["High burst before cleanse","Assassins","Franco"],build:["Clock of Destiny","Holy Crystal","Divine Glaive","Blood Wings","Immortality","Genius Wand"],tips:"S2 cleanses ALL CC while diving. Ult untargetable wave slam. Great counter to CC teams."},
+  {id:89,name:"Luo Yi",role:"Mage",specialty:"CC/Global Teleport",img:"☯️",counters:["Grouped enemies","Teamfight"],counteredBy:["High mobility","Assassins","Spread teams"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Opposite yin-yang marks explode on collision. Ult teleports your entire team globally."},
+  {id:90,name:"Julian",role:"Fighter",specialty:"Combo/No Mana",img:"⛓️",counters:["Squishy heroes","Low CC teams"],counteredBy:["CC heavy","True damage","Esmeralda"],build:["Calamity Reaper","Holy Crystal","Divine Glaive","Immortality","Blood Wings","Genius Wand"],tips:"Combine two skills for enhanced version. No mana — spam freely all game. High combo ceiling."},
+  {id:91,name:"Chip",role:"Tank",specialty:"Portal/Initiator",img:"🍟",counters:["Grouped enemies","Objective fights"],counteredBy:["High mobility","Diggie","True damage"],build:["Courage Mask","Dominance Ice","Oracle","Antique Cuirass","Immortality","Blade Armor"],tips:"Ult creates portals for your team to teleport through. Perfect for surprise flanks."},
+  // Assassins
+  {id:92,name:"Natalia",role:"Assassin",specialty:"Stealth/Silence",img:"🐱",counters:["Squishy backline","Support heroes"],counteredBy:["Flicker spell","Vision items","CC heavy"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Endless Battle"],tips:"Stay in bush for stealth. Silence prevents enemy skill use. Always target support first."},
+  {id:93,name:"Helcurt",role:"Assassin",specialty:"Stealth/Silence",img:"🕷️",counters:["Skill-dependent heroes","Mages"],counteredBy:["CC heavy","True damage","Franco"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Endless Battle"],tips:"Ult darkens entire minimap for enemies. S1 silences target. Great counter to mage-heavy teams."},
+  {id:94,name:"Selena",role:"Assassin",specialty:"CC/Burst",img:"🔵",counters:["Immobile heroes","Squishy heroes"],counteredBy:["High burst","Diggie","CC heavy"],build:["Calamity Reaper","Clock of Destiny","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Set arrow stun traps in demon form then swap to elf for burst. Arrow trap combo = free kill."},
+  {id:95,name:"Karina",role:"Assassin",specialty:"Execute/Reset",img:"⚔️",counters:["Low HP heroes","Teamfight"],counteredBy:["Anti-heal","Shield heavy","CC heavy"],build:["Calamity Reaper","Holy Crystal","Divine Glaive","Blood Wings","Immortality","Genius Wand"],tips:"Killing enemy resets ult CD. Chain kills in teamfight for unstoppable killing spree."},
+  {id:96,name:"Saber",role:"Assassin",specialty:"Burst/Single Target",img:"🗡️",counters:["Squishy heroes","Marksman"],counteredBy:["CC heavy","Esmeralda","Franco"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Endless Battle"],tips:"Ult traps and stabs target rapidly with no counterplay. Best 1v1 assassin vs marksman."},
+  {id:97,name:"Phoveus",role:"Fighter",specialty:"Anti-Dash",img:"👁️",counters:["Dash heroes","Ling","Fanny","Chou"],counteredBy:["No-dash heroes","Anti-heal","True damage"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Passive stacks on every enemy dash. Ult teleports to dashing enemy. Best counter vs Fanny/Ling."},
+  {id:98,name:"Yin",role:"Fighter",specialty:"Duel/Isolation",img:"☯️",counters:["Squishy heroes","Single targets"],counteredBy:["Diggie","CC during transform","True damage"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Ult pulls enemy into isolated 1v1 realm. Win the duel inside. Diggie ult hard counters."},
+  {id:99,name:"Aulus",role:"Fighter",specialty:"Attack Speed/DPS",img:"🪓",counters:["Tanks","High HP heroes"],counteredBy:["CC heavy","Anti-heal","Magic burst"],build:["War Axe","Blade of Despair","Malefic Roar","Hunter Strike","Immortality","Queen's Wings"],tips:"Passive stacks attack speed and power per stack. Ult delivers one massive single hit."},
+  {id:100,name:"Belerick",role:"Tank",specialty:"Thorn/Regen",img:"🌵",counters:["Auto-attack heavy","Physical DPS"],counteredBy:["Magic damage","Burst mage","True damage"],build:["Courage Mask","Cursed Helmet","Oracle","Antique Cuirass","Immortality","Dominance Ice"],tips:"Thorns reflect physical damage back. Passive heals whenever a nearby ally takes damage."},
+  {id:101,name:"Gatotkaca",role:"Tank",specialty:"Magic Tank/CC",img:"🗿",counters:["Physical teams","Grouped enemies"],counteredBy:["Magic burst","True damage","Anti-heal"],build:["Courage Mask","Cursed Helmet","Oracle","Dominance Ice","Immortality","Antique Cuirass"],tips:"Gains magic defense as physical defense — stack both. Ult AOE stun dropping from sky."},
+  {id:102,name:"Minotaur",role:"Tank",specialty:"Healing/CC",img:"🐂",counters:["Sustained fights","Physical teams"],counteredBy:["Anti-heal","Burst mage","True damage"],build:["Courage Mask","Oracle","Dominance Ice","Antique Cuirass","Immortality","Cursed Helmet"],tips:"Rage mode AOE heals entire team. S3 in rage mode = massive AOE stun. Manage rage carefully."},
+  {id:103,name:"Lolita",role:"Tank",specialty:"Anti-Projectile",img:"🛡️",counters:["Marksman","Ranged burst","Pharsa"],counteredBy:["Melee heavy","True damage","CC"],build:["Courage Mask","Dominance Ice","Antique Cuirass","Oracle","Immortality","Blade Armor"],tips:"Shield blocks ALL projectiles. Hard counter to Beatrix, Pharsa, Layla, Chang'e ult."},
+  {id:104,name:"Hylos",role:"Tank",specialty:"CC/HP Tank",img:"🐎",counters:["Low mobility","Frontline heavy"],counteredBy:["Anti-heal","Magic burst","True damage"],build:["Courage Mask","Oracle","Dominance Ice","Antique Cuirass","Immortality","Cursed Helmet"],tips:"Uses HP as mana — very sustainable. Ult path slows all enemies in a line. Massive HP pool."},
+  {id:105,name:"Edith",role:"Tank",specialty:"Hybrid Transform",img:"⚙️",counters:["Ranged heroes","Burst heroes"],counteredBy:["CC heavy","Anti-heal","True damage"],build:["Courage Mask","Dominance Ice","Oracle","Antique Cuirass","Immortality","Blade Armor"],tips:"Transform to mech for ranged attacks. Ult knocks back enemies then transforms to ranged form."},
+  {id:106,name:"Hilda",role:"Tank",specialty:"Regen/Burst Roam",img:"🌲",counters:["Low burst teams","Sustained fights"],counteredBy:["Anti-heal","High burst","True damage"],build:["War Axe","Cursed Helmet","Antique Cuirass","Immortality","Oracle","Dominance Ice"],tips:"Regen from standing in bush passively. Stack bush buff before engaging. Great roamer/tank."},
+  {id:107,name:"Gloo",role:"Tank",specialty:"Stick/Split",img:"🟢",counters:["Single targets","Melee heroes"],counteredBy:["AOE skills","True damage","High mobility"],build:["Courage Mask","Cursed Helmet","Dominance Ice","Antique Cuirass","Immortality","Oracle"],tips:"Separate into pieces that latch onto enemies. Ult merges back for burst damage."},
+  {id:108,name:"Barats",role:"Tank",specialty:"Stack/Devour",img:"🦕",counters:["Squishy heroes","Low CC teams"],counteredBy:["CC heavy","Kite heavy","True damage"],build:["Courage Mask","Cursed Helmet","Dominance Ice","Antique Cuirass","Immortality","Oracle"],tips:"Stack to 25 for full tanky passive. Devour ability removes one enemy hero from teamfight."},
+  {id:109,name:"Kaja",role:"Support",specialty:"Kidnap/Lightning",img:"⚡",counters:["Squishy carries","Isolated targets"],counteredBy:["Diggie","Purify","High burst"],build:["Courage Mask","Fleeting Time","Oracle","Immortality","Necklace of Durance","Dominance Ice"],tips:"Ult pulls enemy to you — kidnap their carry into your team. Deadly combo with burst mages."},
+  {id:110,name:"Faramis",role:"Support",specialty:"Mass Revive",img:"💀",counters:["Teamfight","Low sustained damage"],counteredBy:["Split push","High burst","Anti-heal"],build:["Courage Mask","Enchanted Talisman","Oracle","Immortality","Necklace of Durance","Fleeting Time"],tips:"Ult revives all nearby dead allies simultaneously. Collect souls for stronger revive. Game-changer."},
+  {id:111,name:"Valir",role:"Mage",specialty:"Poke/Knockback",img:"🔥",counters:["Melee heavy","Frontline tanks"],counteredBy:["Long range","High mobility","Assassins"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Knockback keeps all melee away. S2 burst zone. Ult cleanses CC and fully resets all skills."},
+  {id:112,name:"Leomord",role:"Fighter",specialty:"Mounted Combat",img:"🐎",counters:["Squishy heroes","Low CC teams"],counteredBy:["CC heavy","Anti-heal","True damage"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Summon Barbiel horse for mounted combat boost. Ult summons horse in middle of teamfight."},
+  {id:113,name:"Argus",role:"Fighter",specialty:"Immortal/Sustain",img:"😇",counters:["Burst teams","Physical DPS"],counteredBy:["CC heavy","Anti-heal","Magic burst"],build:["Blade of Despair","Endless Battle","Malefic Roar","Hunter Strike","Immortality","War Axe"],tips:"Ult makes completely invincible and heals. Time ult right after enemy uses burst combo."},
+  {id:114,name:"Balmond",role:"Fighter",specialty:"AoE/Execute",img:"🪓",counters:["Low HP heroes","Grouped enemies"],counteredBy:["CC heavy","High mobility","Anti-heal"],build:["War Axe","Blade of Despair","Malefic Roar","Immortality","Queen's Wings","Hunter Strike"],tips:"Ult executes enemies below HP threshold. AoE whirlwind great in tight teamfights."},
+  {id:115,name:"Alpha",role:"Fighter",specialty:"Drone/Sustained DPS",img:"🤖",counters:["Tanks","Sustained fights"],counteredBy:["CC heavy","Anti-heal","High burst"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Beta drones enhance all skills. Energy-based — no mana. Use S3 for fast Beta charge."},
+  {id:116,name:"Martis",role:"Fighter",specialty:"Anti-CC/Burst",img:"😤",counters:["CC heavy teams","Low HP heroes"],counteredBy:["True damage","Anti-heal","High burst"],build:["War Axe","Blade of Despair","Malefic Roar","Hunter Strike","Immortality","Queen's Wings"],tips:"Immune to CC during S1 and S2. Ult resets on kill — chain kills in teamfight."},
+  {id:117,name:"Cici",role:"Fighter",specialty:"Poke/Mobile",img:"🎀",counters:["Squishy heroes","Low mobility"],counteredBy:["CC heavy","Anti-heal","True damage"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Ribbon whip poke at long range for a Fighter. High mobility with ribbon bounce mechanics."},
+  {id:118,name:"Zhuxin",role:"Mage",specialty:"Poke/Heal Support",img:"🌸",counters:["Grouped enemies","Low mobility"],counteredBy:["High mobility","Assassins","Franco"],build:["Clock of Destiny","Enchanted Talisman","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Heart projectiles home in on enemies. Hybrid support-mage with team healing passive."},
+  {id:119,name:"Suyou",role:"Assassin",specialty:"Burst/Chase",img:"🌊",counters:["Squishy heroes","Isolated targets"],counteredBy:["CC heavy","True damage","Franco"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Endless Battle"],tips:"Water dash for chase and reposition. Rapid burst combo on single targets. High mobility assassin."},
+  {id:120,name:"Lukas",role:"Fighter",specialty:"Chain Burst",img:"⛓️",counters:["Squishy heroes","Low CC teams"],counteredBy:["CC heavy","True damage","Anti-heal"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Chain attacks for ramping damage stacks. Ult chains multiple targets together for AOE burst."},
+  {id:121,name:"Wukong",role:"Fighter",specialty:"Clone/Deceive",img:"🐵",counters:["Skill-reliant heroes","Squishy targets"],counteredBy:["AOE skills","True damage","CC heavy"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Clone confuses enemies. S2 becomes clone while you turn invisible. Great for split push."},
+  // Season 40-41 meta additions (2025-2026 releases)
+  {id:122,name:"Sora",role:"Fighter",specialty:"Transform/Burst",img:"⚡",counters:["Squishy heroes","Isolated targets","Low CC teams"],counteredBy:["Phoveus","Khufra","Kaja","Franco"],build:["War Axe","Hunter Strike","Brute Force Breastplate","Blade of Despair","Immortality","Queen's Wings"],tips:"Switch between Thunder form (burst) and Torrent form (tanky CC based on enemy max HP). Vulnerable before transforming — anti-dash lockdown heroes shut him down hard."},
+  {id:123,name:"Zetian",role:"Mage",specialty:"Burst/Crowd Control",img:"🔥",counters:["Low mobility heroes","Grouped enemies","Bush-hiding heroes"],counteredBy:["Fanny","Saber","Ling","Guinevere"],build:["Magic Boots","Glowing Wand","Fleeting Time","Holy Crystal","Divine Glaive","Blood Wings"],tips:"Global ultimate reveals enemies and stuns them if they don't reposition fast enough. Lacks mobility — mobile assassins who close the gap quickly shut her down before she scales."},
+  {id:124,name:"Marcel",role:"Support",specialty:"Disruption/Stasis",img:"📸",counters:["Grouped enemies","Choke point fights"],counteredBy:["Ranged poke before setup","Burst before traps land"],build:["Thunder Belt","Dominance Ice","Antique Cuirass","Oracle","Immortality","Cursed Helmet"],tips:"Golden Hour ultimate freezes units and projectiles in a wide area — massive teamfight disruption. Combo: dash with S2, plant S1, then ult. The most contested ban in the current meta."},
+  {id:125,name:"Ixia",role:"Marksman",specialty:"Zone Control/Sustain",img:"🌟",counters:["Melee dive heroes","Disorganized teamfights"],counteredBy:["Yin","Wanwan","Hanzo","Lolita"],build:["Swift Boots","Corrosion Scythe","Demon Hunter Sword","Blade of Despair","Wind of Nature","Malefic Roar"],tips:"Full Barrage roots her in place but hits up to 6 targets — only cast after your frontline engages, never to open. Passive Siphon Starlium heals on every enhanced hit."},
+  {id:126,name:"Harith",role:"Mage",specialty:"Hybrid Mobility/Poke",img:"💫",counters:["Granger","Low-mobility duelists"],counteredBy:["High burst before dash","CC chains"],build:["Arcane Boots","Lightning Truncheon","Holy Crystal","Divine Glaive","Blood Wings","Immortality"],tips:"Magic-damage marksman hybrid who can lane mid or gold. Extremely mobile during ultimate, making him a strong duelist — team needs to cover the missing physical damage."},
+  {id:127,name:"Hirara",role:"Assassin",specialty:"Mark/Burst",img:"🪭",counters:["Isolated squishy heroes","Cooldown-dependent enemies"],counteredBy:["CC before both marks land","Tanky frontline"],build:["Blade of Despair","Hunter Strike","Malefic Roar","Immortality","Queen's Wings","Endless Battle"],tips:"Land Skill 1 and Skill 2 marks in quick succession to trigger an immobilize combo. Wait for enemies to burn cooldowns before diving. Newest jungle assassin, Season 41."},
+  {id:128,name:"Arlott",role:"Fighter",specialty:"Mark/Engage",img:"⚜️",counters:["Squishy heroes","Multiple isolated targets"],counteredBy:["High burst","CC heavy","Magic poke"],build:["War Axe","Blade of Despair","Hunter Strike","Immortality","Queen's Wings","Malefic Roar"],tips:"Mark enemies to keep dashing between them. Ultimate sweeps targets in a fan shape, grouping them for your team to burst. Also flexes into jungle in tank-jungler metas."},
+  {id:129,name:"Freya",role:"Fighter",specialty:"Dual-Mode Duelist",img:"🏹",counters:["Squishy heroes","Isolated duels"],counteredBy:["CC heavy","Kite heavy","Ranged poke"],build:["War Axe","Endless Battle","Blade of Despair","Immortality","Queen's Wings","Hunter Strike"],tips:"Poke and stack Vengeance with Sacred Bow form, then switch to Holy Blade for melee burst combos. Ultimate Crashing Hammer is a strong engage/finisher in skirmishes."},
+  {id:130,name:"Minsitthar",role:"Fighter",specialty:"Early Game Bully",img:"🐘",counters:["Melee duelists","Lane bullying"],counteredBy:["Ranged poke","Kite heavy","CC heavy"],build:["Tough Boots","Dominance Ice","Antique Cuirass","Oracle","Immortality","Cursed Helmet"],tips:"Hook chain (End of the Battle) locks down single targets early. Oppressive in EXP lane before level 4 but falls off in late-game scaling fights."},
+  {id:131,name:"Obsidia",role:"Marksman",specialty:"Anti-Mobility/Scaling",img:"🦴",counters:["Tanky/durable comps","Dash-reliant heroes"],counteredBy:["Burst assassins","Heavy CC before she stacks"],build:["Corrosion Scythe","Demon Hunter Sword","Haas's Claws","Blade of Despair","Wind of Nature","Immortality"],tips:"Slow power curve — farm hard to stack Bone Energy before fighting. Ultimate tethers a target and blocks dash/blink, hard countering mobility-heavy enemies once scaled."},
+  {id:132,name:"Kalea",role:"Support",specialty:"Engage/Sustain",img:"💧",counters:["Grouped enemies near Water Zones","Squishy backline"],counteredBy:["Burst mage before she engages","Early magic resistance"],build:["Tough Boots","Thunder Belt","Dominance Ice","Antique Cuirass","Immortality","Oracle"],tips:"Combo: slow with S1 → dash to a wall/Water Zone edge with S2 → recast to slam → Ultimate to grab the priority target. Flexes between roam and EXP lane."},
+];
+
+const ROLE_COLORS = {Tank:"#60a5fa",Fighter:"#f87171",Assassin:"#a78bfa",Mage:"#c084fc",Marksman:"#fb923c",Support:"#34d399"};
+const ROLES = ["All","Tank","Fighter","Assassin","Mage","Marksman","Support"];
+
+const MINIMAP_QUIZ = [
+  {img:"🗺️",question:"Enemy jungler hasn't appeared in 40 seconds. What should you do?",options:["Keep farming solo","Ward your jungle & play safe","Chase them down","Recall to base"],answer:1,explanation:"Missing jungler = likely invading your jungle or ganking. Place wards immediately and play cautiously!"},
+  {img:"🐢",question:"Turtle spawns at 03:00. When should your team arrive to contest?",options:["02:30 (set vision first)","03:00 exactly","03:30 after enemies","02:00 too early"],answer:0,explanation:"Arrive ~30 seconds early to plant wards around Turtle pit and zone enemies away before it spawns."},
+  {img:"👹",question:"Lord spawns at 13:00. When should your team start taking it?",options:["13:00 right on spawn","12:30","12:00-12:15 ideally","13:30 after rotation"],answer:2,explanation:"Start Lord at 12:00-12:15. It takes ~30-45 seconds to kill, so you secure it right as enemies can't stop you."},
+  {img:"🌙",question:"All 5 enemies are MIA (missing in action). Safe to push turret?",options:["Yes, take turret fast","No, fall back","Depends on ward coverage","Push then immediately retreat"],answer:2,explanation:"Check your wards first. Without vision of all 5 enemies, pushing is a trap. Vision = safety."},
+  {img:"⚔️",question:"Your mid laner dies. Enemy now has a numbers advantage. Best response?",options:["Blame your mid laner","Keep farming sidelane","Rotate mid to defend or take objectives elsewhere","Surrender vote"],answer:2,explanation:"Rotate immediately to cover mid or exploit the numbers advantage elsewhere before enemies snowball."},
+  {img:"🗺️",question:"Enemy team has Aldous with 200+ stacks. What do you buy?",options:["More damage items","Nothing, just dodge","Immortality + ward all objectives","Split push solo"],answer:2,explanation:"Aldous ult globally targets any hero. Immortality gives you a second life, and vision lets you see him coming."},
+  {img:"⏱️",question:"Blue Buff and Red Buff respawn time in Classic mode?",options:["90 seconds","120 seconds","60 seconds","180 seconds"],answer:1,explanation:"Blue and Red buff respawn every 120 seconds (2 minutes). Track this mentally from the moment you take it!"},
+  {img:"🎪",question:"Enemy team groups 4 mid to push. What's the best counter-play?",options:["Also group 4-5 mid to fight","Split push empty sidelanes immediately","Recall and defend","Wait for them at base"],answer:1,explanation:"When 4 enemies rotate mid, your sidelanes are empty. Split push to take turrets and force them to react."},
+  {img:"🏆",question:"Your team just won a 5v5 teamfight. All enemies are dead. What's the priority?",options:["Recall to heal first","Ping then debate","Take Lord or Turtle immediately","Buy items"],answer:2,explanation:"Take objectives immediately after winning a fight! Enemies respawn in 5-10 seconds — don't waste the window."},
+  {img:"👁️",question:"Vision control matters most at which point in the game?",options:["Minute 1-2 (start)","Minute 3 around Turtle","Any teamfight","Minute 12+ around Lord pit"],answer:3,explanation:"Lord is the single most game-deciding objective. Vision around Lord pit from minute 12 onwards is critical — buy Pulse Blade or Gargoyle wards."},
+  {img:"🔵",question:"As a jungler, which buff should you prioritize at game start?",options:["Red Buff for damage","Blue Buff for mana/regen","Take Turtle immediately","Neither, gank early"],answer:1,explanation:"Most junglers take Blue Buff first (spawns 1:30) for mana and CDR, then Red Buff. Mages/supports need Blue most."},
+  {img:"🎯",question:"Enemy has Angela who attached her ult to their Assassin diving your carry. Best response?",options:["Run away with carry","Focus the Assassin + Angela together","Ignore and fight","CC the Assassin"],answer:1,explanation:"Angela inside the Assassin means killing the Assassin also removes Angela's ult. Focus them together while CCing the Assassin to break the combo."},
+  {img:"🗺️",question:"It's minute 5 and your team is winning EXP lane. What macro play should you make?",options:["Keep farming EXP lane indefinitely","Roam to help mid or jungle","Split push to base","Recall and full buy"],answer:1,explanation:"After winning lane phase, roam to mid or help jungler secure objectives. Map pressure wins games, not just lane dominance."},
+  {img:"⚡",question:"Enemy Marksman has Wind of Nature active (physical immunity). What do you do?",options:["Keep attacking physically","Use CC or magic damage","Run away","Ult them"],answer:1,explanation:"Wind of Nature blocks all physical damage for 2 seconds. Use CC to lock them down or switch to magic skills during the immunity window."},
+  {img:"🛡️",question:"What does 'split push' mean in MLBB strategy?",options:["All 5 push together","1-2 heroes push sidelane while team threatens elsewhere","Jungler takes Lord alone","Retreat and turtle at base"],answer:1,explanation:"Split push means 1-2 heroes push a sidelane to force enemies to respond, while your main group threatens objectives or the other side."},
+];
+
+
+const OBJECTIVES = [
+  {name:"Turtle",icon:"🐢",color:"#22d3ee",spawnMin:3,respawnSec:90,description:"Spawns at 03:00. Respawns every 90s. +40 gold + buffs all allies."},
+  {name:"Lord",icon:"👹",color:"#f59e0b",spawnMin:13,respawnSec:90,description:"Spawns at 13:00. Respawns every 90s. Game-changing push buff."},
+  {name:"Blue Buff",icon:"🔵",color:"#60a5fa",spawnMin:1.5,respawnSec:120,description:"Spawns at 1:30. Respawns every 120s. Mana/HP regen + CDR."},
+  {name:"Red Buff",icon:"🔴",color:"#f87171",spawnMin:1.5,respawnSec:120,description:"Spawns at 1:30. Respawns every 120s. Slow + extra damage on hit."},
+];
+
+// ─── PATCH UPDATE (hari ini) ──────────────────────────────────────────────────
+// Season 41 "Scarlet Embers" resmi mulai 17 Juni 2026 bareng Patch 2.1.88.
+// Data buff/nerf/adjust di bawah dirangkum & ditulis ulang dengan bahasa
+// sendiri buat pemain yang baru belajar, bukan kutipan langsung patch note.
+const PATCH_INFO = { version:"2.1.88", season:"Season 41 — Scarlet Embers", date:"17 Juni 2026",
+  summary:"Roamer (Tank & Support belakang) rata-rata dibuat lebih susah dibunuh, jungle early-game direvisi biar yang ketinggalan farm gampang balik, dan 3 hero headline (Saber, Ruby, Argus) dapet buff paling gede patch ini." };
+
+const PATCH_CHANGES = {
+  "Saber":{type:"buff",note:"Sekarang punya damage susulan sebelum & sesudah Ultimate, jadi nggak cuma modal 1 burst doang. Base stat dinaikin biar bisa nyicil item Fighter juga."},
+  "Ruby":{type:"buff",note:"Damage dinaikin, lifesteal di luar kondisi HP rendah dikurangin sedikit — lifesteal pas HP kritis tetap segede dulu."},
+  "Argus":{type:"buff",note:"Kit digeser lebih ke arah Fighter, makin kuat early-mid game, dan efek Ultimate-nya sekarang dijamin kena."},
+  "Marcel":{type:"adjust",note:"CC dari combo-nya dikurangin biar lawan nggak terlalu frustrasi, tapi ruang buat main solo & sinergi sama hero lain dinaikin."},
+  "Hanzo":{type:"buff",note:"Damage early-mid naik dan makin kuat buat rebutan Turtle/Lord, walau ada pengurangan kecil di sisi lain biar tetap seimbang."},
+  "Aulus":{type:"buff",note:"Lebih ngeri ke target HP rendah dan kemampuan ngejarnya makin enak."},
+  "Balmond":{type:"buff",note:"Efek pengurang defense fisik dipindah ke Skill 2 — jadi lebih gampang kena ke musuh."},
+  "Ling":{type:"buff",note:"Farming jungle early-mid sedikit lebih cepat plus damage naik."},
+  "Rafaela":{type:"buff",note:"Cooldown skill respawn-nya lebih cepat di early game, damage awal naik, mana cost dioptimasi."},
+  "Mathilda":{type:"buff",note:"Damage mid-late game naik dan mana cost-nya lebih hemat."},
+  "Estes":{type:"buff",note:"Disesuaikan sama perubahan atribut Roamer musim ini, power curve & mana cost-nya diperbaiki."},
+  "Angela":{type:"buff",note:"Mana cost semua skill-nya dioptimasi, jadi lebih hemat mana."},
+  "Floryn":{type:"buff",note:"Mana cost skill-nya dioptimasi."},
+  "Diggie":{type:"adjust",note:"Disesuaikan sama perubahan atribut Roamer dan mana cost skill-nya."},
+  "Hilda":{type:"nerf",note:"Burst early-mid dikurangin, tapi durability mid-late dinaikin biar lebih seimbang sepanjang game."},
+  "Khaleed":{type:"adjust",note:"Burst early-mid dikurangin, durability-nya dinaikin sebagai gantinya."},
+  "Kalea":{type:"nerf",note:"Frekuensi cast skill kontrol & mobilitas dikurangin, damage early diturunin tapi late game malah naik."},
+  "Minotaur":{type:"buff",note:"Damage-nya dinaikin."},
+  "Carmilla":{type:"buff",note:"Threat pas closing-in di early game naik gede, growth curve passive-nya dioptimasi."},
+  "Khufra":{type:"buff",note:"Damage early-mid game-nya sedikit dinaikin — Ball-nya tetap hard counter dash."},
+  "Atlas":{type:"buff",note:"Survivability dinaikin buat nyesuain perubahan atribut Roamer."},
+  "Hylos":{type:"buff",note:"Survivability dinaikin, makin susah dibunuh duluan."},
+  "Chip":{type:"buff",note:"Survivability dinaikin buat nyesuain perubahan atribut Roamer."},
+  "Gatotkaca":{type:"buff",note:"Survivability early-mid sedikit dinaikin."},
+  "Akai":{type:"buff",note:"Survivability early-mid sedikit dinaikin."},
+  "Johnson":{type:"buff",note:"Survivability early-mid sedikit dinaikin."},
+  "Tigreal":{type:"adjust",note:"Survivability early-mid naik, tapi mid-late sedikit turun — tetap kuat buat inisiasi awal."},
+  "Grock":{type:"adjust",note:"Survivability early-mid sedikit turun, mid-late malah naik."},
+  "Edith":{type:"buff",note:"Mobilitas mid-late game-nya sedikit dinaikin."},
+  "Freya":{type:"nerf",note:"Durasi & efektivitas mode serangan jarak (Sacred Bow) dikurangin."},
+  "Gloo":{type:"nerf",note:"Setelah lama jadi raja win rate & ban rate, akhirnya dilemahin biar nggak wajib di-ban tiap match."},
+  "Phoveus":{type:"nerf",note:"Kemampuan laning early game-nya sedikit dikurangin — tetap jadi anti-dash andalan vs Fanny/Ling."},
+  "Zhuxin":{type:"nerf",note:"Cost Skill 2 dinaikin karena kepenakan banget di rank tinggi & kompetitif."},
+  "Eudora":{type:"buff",note:"Skill 1 lebih gampang men-trigger chain lightning-nya."},
+  "Aurora":{type:"buff",note:"Cooldown skill early-mid dipercepat sedikit."},
+  "Suyou":{type:"nerf",note:"Damage early-mid game-nya dikurangin."},
+  "Leomord":{type:"nerf",note:"Farming early game & durability saat Ultimate sedikit dikurangin."},
+  "Cici":{type:"buff",note:"Handling Passive-nya diperbaiki, jadi lebih nyaman dipakai."},
+  "Claude":{type:"nerf",note:"Damage early-mid dari Ultimate dikurangin, damage late game tetap sama."},
+  "Harley":{type:"nerf",note:"Mobilitas dari Skill 2 sedikit dikurangin."},
+  "Paquito":{type:"nerf",note:"Kekuatan early-mid sedikit diturunin — tetap pick yang kuat, cuma nggak segila kemarin."}
+};
+
+// ─── AUTH ─────────────────────────────────────────────────────────────────────
+let currentUser = null;
+let authMode = "login";
+
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("reg-name-wrap").style.display = mode==="register"?"block":"none";
+  document.getElementById("auth-btn").textContent = mode==="login"?"Masuk":"Daftar";
+  document.getElementById("tab-login").style.background = mode==="login"?"var(--gold)":"transparent";
+  document.getElementById("tab-login").style.color = mode==="login"?"#000":"var(--muted)";
+  document.getElementById("tab-register").style.background = mode==="register"?"var(--gold)":"transparent";
+  document.getElementById("tab-register").style.color = mode==="register"?"#000":"var(--muted)";
+}
+
+function doAuth() {
+  const email = document.getElementById("auth-email").value.trim();
+  const pass = document.getElementById("auth-pass").value;
+  const errEl = document.getElementById("auth-err");
+  errEl.style.display = "none";
+  if (!email || !pass) { showErr("Isi email dan password"); return; }
+  const users = JSON.parse(localStorage.getItem("ml_users")||"[]");
+  if (authMode === "login") {
+    const found = users.find(u => u.email===email && u.password===btoa(pass));
+    if (!found) { showErr("Email atau password salah"); return; }
+    loginUser({email:found.email, name:found.name});
+  } else {
+    const name = document.getElementById("reg-name").value.trim();
+    if (!name) { showErr("Isi nama"); return; }
+    if (users.find(u=>u.email===email)) { showErr("Email sudah terdaftar"); return; }
+    users.push({name,email,password:btoa(pass)});
+    localStorage.setItem("ml_users",JSON.stringify(users));
+    loginUser({email,name});
+  }
+}
+
+function showErr(msg) {
+  const el = document.getElementById("auth-err");
+  el.textContent = msg; el.style.display = "block";
+}
+
+function loginUser(u) {
+  currentUser = u;
+  localStorage.setItem("ml_user",JSON.stringify(u));
+  document.getElementById("auth-page").style.display = "none";
+  document.getElementById("main-app").style.display = "block";
+  document.getElementById("main-footer").style.display = "block";
+  document.getElementById("user-display").textContent = "👤 "+(u.name||u.email);
+  initApp();
+}
+
+function doLogout() {
+  localStorage.removeItem("ml_user");
+  currentUser = null;
+  document.getElementById("main-app").style.display = "none";
+  document.getElementById("main-footer").style.display = "none";
+  document.getElementById("auth-page").style.display = "flex";
+}
+
+// Check existing session
+window.addEventListener("load", () => {
+  const saved = localStorage.getItem("ml_user");
+  if (saved) { try { loginUser(JSON.parse(saved)); } catch{} }
+});
+
+// ─── NAV ──────────────────────────────────────────────────────────────────────
+function showPage(id, btn) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("page-"+id).classList.add("active");
+  if (btn) btn.classList.add("active");
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+function initApp() {
+  renderRoleFilters();
+  renderHeroes();
+  renderPatchBanner();
+  renderEnemyPicks();
+  initQuiz();
+  initTimer();
+  document.getElementById("hero-count").textContent = `(${HEROES.length} heroes)`;
+}
+
+// ─── HEROES ──────────────────────────────────────────────────────────────────
+let activeRole = "All";
+
+function renderRoleFilters() {
+  const el = document.getElementById("role-filters");
+  el.innerHTML = ROLES.map(r => `<button class="nav-btn${r===activeRole?" active":""}" onclick="setRole('${r}')" style="font-size:12px;padding:6px 12px">${r}</button>`).join("");
+}
+
+function setRole(r) { activeRole=r; renderRoleFilters(); renderHeroes(); }
+
+function renderHeroes() {
+  const q = document.getElementById("hero-search").value.toLowerCase();
+  const filtered = HEROES.filter(h => (activeRole==="All"||h.role===activeRole) && h.name.toLowerCase().includes(q));
+  const flagIcon = {buff:"🔺",nerf:"🔻",adjust:"🔄"};
+  document.getElementById("hero-grid").innerHTML = filtered.map(h => {
+    const pc = PATCH_CHANGES[h.name];
+    return `
+    <div class="hero-card" onclick="openHeroModal(${h.id})">
+      ${pc ? `<span class="hero-patch-flag" title="Patch ${PATCH_INFO.version}: ${pc.type.toUpperCase()}">${flagIcon[pc.type]}</span>` : ""}
+      <div style="font-size:32px;margin-bottom:8px">${h.img}</div>
+      <div style="font-weight:700;color:#f1f5f9;margin-bottom:6px">${h.name}</div>
+      <span class="badge" style="background:${ROLE_COLORS[h.role]||"#94a3b8"}22;color:${ROLE_COLORS[h.role]||"#94a3b8"};border:1px solid ${ROLE_COLORS[h.role]||"#94a3b8"}44">${h.role}</span>
+      <p style="color:var(--muted);font-size:11px;margin-top:6px;margin-bottom:0">${h.specialty}</p>
+    </div>`;
+  }).join("");
+}
+
+let patchBannerOpen = false;
+function togglePatchBanner() {
+  patchBannerOpen = !patchBannerOpen;
+  renderPatchBanner();
+}
+
+function renderPatchBanner() {
+  const entries = Object.entries(PATCH_CHANGES);
+  const buffs = entries.filter(([,v])=>v.type==="buff");
+  const nerfs = entries.filter(([,v])=>v.type==="nerf");
+  const adjusts = entries.filter(([,v])=>v.type==="adjust");
+  const chip = (name,type) => {
+    const h = HEROES.find(x=>x.name===name);
+    const icon = h ? h.img : "❓";
+    return `<span class="patch-chip ${type}" onclick="${h?`openHeroModal(${h.id})`:""}" title="${PATCH_CHANGES[name].note}">${icon} ${name}</span>`;
+  };
+  document.getElementById("patch-banner").innerHTML = `
+    <div class="patch-banner">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap" onclick="togglePatchBanner()">
+        <div>
+          <div style="font-weight:900;color:#fbbf24;font-size:14px;margin-bottom:2px">🔥 Patch ${PATCH_INFO.version} — ${PATCH_INFO.season}</div>
+          <div style="font-size:11px;color:var(--muted)">${PATCH_INFO.date} · ${buffs.length} hero dibuff · ${nerfs.length} dinerf · ${adjusts.length} disesuaikan</div>
+        </div>
+        <span style="color:var(--muted);font-size:13px;font-weight:700">${patchBannerOpen?"Tutup ▲":"Lihat detail ▼"}</span>
+      </div>
+      ${patchBannerOpen ? `
+        <p style="color:var(--muted2);font-size:12.5px;line-height:1.6;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">${PATCH_INFO.summary}</p>
+        <div style="margin-top:10px">
+          <div style="font-size:11px;font-weight:800;color:#34d399;letter-spacing:1px;margin-bottom:4px">🔺 DIBUFF — LAGI KUAT DIPAKAI</div>
+          <div>${buffs.map(([n])=>chip(n,"buff")).join("")}</div>
+        </div>
+        <div style="margin-top:10px">
+          <div style="font-size:11px;font-weight:800;color:#f87171;letter-spacing:1px;margin-bottom:4px">🔻 DINERF — TETAP OKE, JANGAN OVERCONFIDENT</div>
+          <div>${nerfs.map(([n])=>chip(n,"nerf")).join("")}</div>
+        </div>
+        <div style="margin-top:10px">
+          <div style="font-size:11px;font-weight:800;color:#a78bfa;letter-spacing:1px;margin-bottom:4px">🔄 DISESUAIKAN</div>
+          <div>${adjusts.map(([n])=>chip(n,"adjust")).join("")}</div>
+        </div>
+        <p style="color:var(--muted);font-size:10.5px;margin-top:10px;opacity:.7">Tap nama hero buat liat detail lengkap + tips-nya. Skor di Smart Counter Advisor juga udah disesuaikan sama patch ini.</p>
+      ` : ""}
+    </div>`;
+}
+
+function openHeroModal(id) {
+  const h = HEROES.find(x=>x.id===id);
+  if (!h) return;
+  const rc = ROLE_COLORS[h.role]||"#94a3b8";
+  const pc = PATCH_CHANGES[h.name];
+  const flagIcon = {buff:"🔺 BUFF",nerf:"🔻 NERF",adjust:"🔄 ADJUST"};
+  const flagColor = {buff:"#34d399",nerf:"#f87171",adjust:"#a78bfa"};
+
+  // Item icon mapping (visual pill-style badges)
+  const ITEM_COLOR = {
+    "Tough Boots":"#60a5fa","Magic Boots":"#c084fc","Arcane Boots":"#c084fc","Swift Boots":"#fb923c","Courage Mask":"#22d3ee",
+    "Dominance Ice":"#60a5fa","Antique Cuirass":"#60a5fa","Immortality":"#f59e0b","Cursed Helmet":"#f87171","Oracle":"#34d399",
+    "Blade Armor":"#60a5fa","Athena's Shield":"#60a5fa","Blade of Despair":"#ef4444","Hunter Strike":"#f87171","War Axe":"#fb923c",
+    "Malefic Roar":"#ef4444","Queen's Wings":"#a78bfa","Endless Battle":"#fbbf24","Haas's Claws":"#f87171","Brute Force":"#fb923c",
+    "Berserker's Fury":"#ef4444","Scarlet Phantom":"#f87171","Wind of Nature":"#34d399","Corrosion Scythe":"#22d3ee",
+    "Demon Hunter Sword":"#ef4444","Clock of Destiny":"#c084fc","Holy Crystal":"#c084fc","Divine Glaive":"#a78bfa",
+    "Blood Wings":"#ef4444","Enchanted Talisman":"#c084fc","Genius Wand":"#a78bfa","Calamity Reaper":"#fbbf24",
+    "Concentrated Energy":"#34d399","Glowing Wand":"#fb923c","Necklace of Durance":"#f87171","Fleeting Time":"#22d3ee",
+    "Natan":"#22d3ee"
+  };
+  const itemBadge = b => {
+    const col = ITEM_COLOR[b] || "#94a3b8";
+    return `<span style="display:inline-flex;align-items:center;gap:4px;background:${col}18;border:1px solid ${col}44;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;color:${col};margin:3px">
+      <span style="font-size:14px">${ITEM_ICONS[b]||"🔹"}</span>${b}
+    </span>`;
+  };
+
+  // Find counter heroes from HEROES data
+  const counterHeroNames = h.counteredBy.filter(c => HEROES.find(x=>x.name.toLowerCase()===c.toLowerCase()));
+  const weakToHeroNames = h.counters.filter(c => HEROES.find(x=>x.name.toLowerCase()===c.toLowerCase()));
+
+  document.getElementById("modal-content").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+      <div>
+        <span style="font-size:44px">${h.img}</span>
+        <h2 style="margin:6px 0 6px;color:#f1f5f9;font-weight:900;font-size:22px">${h.name}</h2>
+        <span class="badge" style="background:${rc}22;color:${rc};border:1px solid ${rc}44;font-size:12px">${h.role}</span>
+        <span class="badge" style="background:#94a3b811;color:#94a3b8;border:1px solid #94a3b833;margin-left:4px;font-size:11px">${h.specialty}</span>
+      </div>
+      <button onclick="closeModal()" style="background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer">✕</button>
+    </div>
+    ${pc ? `<div style="background:${flagColor[pc.type]}14;border:1px solid ${flagColor[pc.type]}44;border-radius:10px;padding:10px 14px;margin-bottom:14px">
+      <div style="font-size:11px;font-weight:900;letter-spacing:1px;color:${flagColor[pc.type]};margin-bottom:4px">PATCH ${PATCH_INFO.version} · ${flagIcon[pc.type]}</div>
+      <div style="font-size:13px;color:var(--muted2);line-height:1.5">${pc.note}</div>
+    </div>` : ""}
+    <div style="margin-bottom:16px">
+      <h4 style="color:var(--gold);margin-bottom:8px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px">💡 Tips Bermain</h4>
+      <p style="color:var(--muted2);font-size:14px;line-height:1.7">${h.tips}</p>
+    </div>
+    <div style="margin-bottom:16px">
+      <h4 style="color:#22d3ee;margin-bottom:10px;font-size:11px;text-transform:uppercase;letter-spacing:1.5px">🛡️ Build Item Rekomendasi</h4>
+      <div style="display:flex;flex-wrap:wrap;gap:2px">${h.build.map(itemBadge).join("")}</div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+        <div style="font-size:10px;color:var(--muted);margin-bottom:6px;font-weight:700;letter-spacing:1px">URUTAN BUILD (1→6)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center">
+          ${h.build.map((b,i)=>`<span style="display:inline-flex;align-items:center;gap:3px">
+            <span style="background:#f59e0b;color:#000;border-radius:50%;width:16px;height:16px;font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">${i+1}</span>
+            <span style="font-size:12px;color:var(--muted2);font-weight:600">${b}</span>
+            ${i<h.build.length-1?'<span style="color:#334155;font-size:10px">→</span>':''}
+          </span>`).join("")}
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="background:#071209;border:1px solid #34d39933;border-radius:12px;padding:14px">
+        <h4 style="color:#34d399;margin:0 0 10px;font-size:11px;text-transform:uppercase;letter-spacing:1px">✅ Lemah ke (Musuh yang countered)</h4>
+        ${h.counters.map(c => {
+          const ch = HEROES.find(x=>x.name.toLowerCase()===c.toLowerCase());
+          return `<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #34d39918">
+            ${ch?`<span style="font-size:16px">${ch.img}</span>`:'<span style="font-size:12px;color:var(--muted)">▸</span>'}
+            <span style="color:#e2e8f0;font-size:13px">${c}</span>
+          </div>`;
+        }).join("")}
+      </div>
+      <div style="background:#120707;border:1px solid #ef444433;border-radius:12px;padding:14px">
+        <h4 style="color:#ef4444;margin:0 0 10px;font-size:11px;text-transform:uppercase;letter-spacing:1px">❌ Di-counter oleh</h4>
+        ${h.counteredBy.map(c => {
+          const ch = HEROES.find(x=>x.name.toLowerCase()===c.toLowerCase());
+          return `<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #ef444418">
+            ${ch?`<span style="font-size:16px">${ch.img}</span>`:'<span style="font-size:12px;color:var(--muted)">▸</span>'}
+            <span style="color:#e2e8f0;font-size:13px">${c}</span>
+            ${ch?`<span style="font-size:9px;color:${ROLE_COLORS[ch.role]||'#64748b'};background:${ROLE_COLORS[ch.role]||'#64748b'}18;border-radius:4px;padding:1px 5px;font-weight:700">${ch.role}</span>`:''}
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+    ${counterHeroNames.length||weakToHeroNames.length?`
+    <div style="margin-top:14px;padding:12px;background:#0a0e1a;border-radius:10px;border:1px solid #1a2540">
+      <div style="font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-bottom:8px">🎯 QUICK COUNTER REFERENCE</div>
+      <div style="font-size:12px;color:#ef4444;font-weight:700;margin-bottom:4px">Hindari lawan ini:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+        ${h.counteredBy.map(c=>{const ch=HEROES.find(x=>x.name.toLowerCase()===c.toLowerCase());return ch?`<span style="background:#ef444418;border:1px solid #ef444433;border-radius:8px;padding:3px 8px;font-size:12px;color:#ef4444;display:inline-flex;align-items:center;gap:4px">${ch.img} ${ch.name}</span>`:`<span style="background:#1a2540;border-radius:6px;padding:2px 7px;font-size:11px;color:var(--muted)">${c}</span>`;}).join("")}
+      </div>
+      <div style="font-size:12px;color:#34d399;font-weight:700;margin-bottom:4px">Mangsa favoritmu:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${h.counters.slice(0,4).map(c=>{const ch=HEROES.find(x=>x.name.toLowerCase()===c.toLowerCase());return ch?`<span style="background:#34d39918;border:1px solid #34d39933;border-radius:8px;padding:3px 8px;font-size:12px;color:#34d399;display:inline-flex;align-items:center;gap:4px">${ch.img} ${ch.name}</span>`:`<span style="background:#1a2540;border-radius:6px;padding:2px 7px;font-size:11px;color:var(--muted)">${c}</span>`;}).join("")}
+      </div>
+    </div>`:``}`;
+  document.getElementById("hero-modal").style.display = "flex";
+}
+
+function closeModal() { document.getElementById("hero-modal").style.display = "none"; }
+
+// Item icons for modal display
+const ITEM_ICONS = {
+  "Tough Boots":"👟","Magic Boots":"👟","Arcane Boots":"👟","Swift Boots":"👟","Courage Mask":"🛡️",
+  "Dominance Ice":"❄️","Antique Cuirass":"🦺","Immortality":"💀","Cursed Helmet":"⛑️","Oracle":"🔮",
+  "Blade Armor":"🗡️","Athena's Shield":"🛡️","Blade of Despair":"⚔️","Hunter Strike":"🗡️","War Axe":"🪓",
+  "Malefic Roar":"🔴","Queen's Wings":"🦅","Endless Battle":"🔁","Haas's Claws":"🩸","Brute Force":"💪",
+  "Berserker's Fury":"😤","Scarlet Phantom":"👻","Wind of Nature":"🍃","Corrosion Scythe":"☠️",
+  "Demon Hunter Sword":"🌑","Clock of Destiny":"⏰","Holy Crystal":"💎","Divine Glaive":"✨",
+  "Blood Wings":"🩸","Enchanted Talisman":"📿","Genius Wand":"🪄","Calamity Reaper":"💀",
+  "Concentrated Energy":"⚡","Glowing Wand":"🔥","Necklace of Durance":"📿","Fleeting Time":"⌛",
+  "Necklace of Durance":"🔗","Sea Halberd":"🌊","Immortality":"🔮","Thunderbelt":"⚡",
+  "Thunder Belt":"⚡","Despair":"⚔️"
+};
+
+let myLane = "gold";
+let myHero = null;
+
+function setMyLane(lane, btn) {
+  myLane = lane;
+  document.querySelectorAll("#my-lane-btns .lane-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderSmartCounter();
+}
+
+function renderMyHeroSearch() {
+  const q = document.getElementById("my-hero-search").value.toLowerCase();
+  const res = document.getElementById("my-hero-search-results");
+  if (!q) { res.innerHTML=""; return; }
+  const pool = LANE_POOL[myLane] || [];
+  const filtered = HEROES.filter(h => h.name.toLowerCase().includes(q) && pool.includes(h.name)).slice(0,8);
+  const fallback = filtered.length ? filtered : HEROES.filter(h => h.name.toLowerCase().includes(q)).slice(0,8);
+  res.innerHTML = fallback.map(h=>`
+    <div class="hero-card" style="text-align:center" onclick="selectMyHero('${h.name.replace(/'/g,"\\'")}')">
+      <div style="font-size:26px">${h.img}</div>
+      <div style="font-size:12px;font-weight:700;color:#f1f5f9;margin-top:4px">${h.name}</div>
+      <div style="font-size:10px;color:${ROLE_COLORS[h.role]||'#94a3b8'}">${h.role}</div>
+    </div>`).join("");
+}
+
+function selectMyHero(name) {
+  myHero = name;
+  document.getElementById("my-hero-search").value = "";
+  document.getElementById("my-hero-search-results").innerHTML = "";
+  const h = HEROES.find(x=>x.name===name);
+  const sel = document.getElementById("my-hero-selected");
+  sel.style.display = "inline-flex";
+  sel.style.alignItems = "center";
+  sel.style.gap = "6px";
+  document.getElementById("my-hero-selected-text").textContent = (h?h.img+" ":"") + name;
+  renderSmartCounter();
+}
+
+function clearMyHero() {
+  myHero = null;
+  document.getElementById("my-hero-selected").style.display = "none";
+  renderSmartCounter();
+}
+
+// ─── ADAPTIVE ITEM BUILD ENGINE ───────────────────────────────────────────────
+function getAdaptiveBuild(heroName, enemyPicksArr) {
+  const me = HEROES.find(x=>x.name===heroName);
+  if (!me) return null;
+
+  const baseBuild = [...me.build];
+  const enemyData = enemyPicksArr.map(n => HEROES.find(x=>x.name===n)).filter(Boolean);
+  const enemyRoles = enemyData.map(h=>h.role);
+  const enemySpecs = enemyData.map(h=>(h.specialty||"").toLowerCase());
+  const allEnemyText = enemySpecs.join(" ");
+
+  const countMage     = enemyRoles.filter(r=>r==="Mage").length;
+  const countTank     = enemyRoles.filter(r=>r==="Tank").length;
+  const countFighter  = enemyRoles.filter(r=>r==="Fighter").length;
+  const countAssassin = enemyRoles.filter(r=>r==="Assassin").length;
+  const countMM       = enemyRoles.filter(r=>r==="Marksman").length;
+  const countPhysical = countFighter + countMM + countAssassin;
+
+  const hasHeal = allEnemyText.includes("heal") || allEnemyText.includes("regen") || allEnemyText.includes("sustain") ||
+    enemyPicksArr.some(n=>["Estes","Angela","Rafaela","Floryn","Diggie","Hylos","Uranus","Minotaur","Mathilda","Faramis","Alucard","Ruby","Hilda","Yu Zhong","Belerick","Gatotkaca"].includes(n));
+  const hasCC = allEnemyText.includes("cc") || allEnemyText.includes("crowd") || allEnemyText.includes("stun") ||
+    allEnemyText.includes("immobilize") || allEnemyText.includes("freeze") || allEnemyText.includes("airborne") ||
+    enemyPicksArr.some(n=>["Franco","Atlas","Khufra","Tigreal","Chou","Jawhead","Kaja","Silvanna","Guinevere","Lolita","Johnson","Fredrinn"].includes(n));
+  const hasDash    = allEnemyText.includes("dash") || allEnemyText.includes("mobil") || countAssassin >= 2;
+  const hasHeavyMagic = countMage >= 2;
+  const hasHeavyTank  = countTank >= 2;
+  const hasHeavyPhys  = countPhysical >= 3;
+
+  const myRole = me.role;
+  let threats = [];
+  let adaptedBuild = [...baseBuild];
+  let swaps = [];
+
+  if (countPhysical >= 2) threats.push({ icon:"\u2694\uFE0F", text: countPhysical + " hero fisik — waspadai damage fisik!", color:"#f87171" });
+  if (hasHeavyMagic)     threats.push({ icon:"\uD83D\uDD2E", text: countMage + " Mage — butuh magic resist!", color:"#c084fc" });
+  else if (countMage>=1) threats.push({ icon:"\uD83D\uDD2E", text: countMage + " Mage musuh — pertimbangkan Oracle/Athena!", color:"#a78bfa" });
+  if (hasHeal)           threats.push({ icon:"\uD83E\uDE78", text:"Ada healer/sustain — pasang anti-heal!", color:"#ef4444" });
+  if (countAssassin>=2)  threats.push({ icon:"\uD83D\uDDE1\uFE0F", text: countAssassin + " Assassin — butuh survive!", color:"#a78bfa" });
+  if (hasHeavyTank)      threats.push({ icon:"\uD83D\uDEE1\uFE0F", text: countTank + " Tank — butuh armor penetrasi!", color:"#60a5fa" });
+  if (hasCC)             threats.push({ icon:"\u2744\uFE0F", text:"Ada CC berat — pertimbangkan Tough Boots!", color:"#22d3ee" });
+  if (!threats.length)   threats.push({ icon:"\u2705", text:"Komposisi musuh seimbang — build standar optimal!", color:"#34d399" });
+
+  function tryReplace(targetItem, replacement, reason) {
+    if (adaptedBuild.includes(replacement)) return false;
+    let idx = adaptedBuild.indexOf(targetItem);
+    if (idx === -1) {
+      for (let s = adaptedBuild.length-1; s >= 0; s--) {
+        if (!swaps.find(x=>x.slot===s+1)) { idx = s; break; }
+      }
+    }
+    if (idx === -1) return false;
+    swaps.push({ slot:idx+1, original:adaptedBuild[idx], replacement, reason });
+    adaptedBuild[idx] = replacement;
+    return true;
+  }
+
+  // Anti-heal
+  if (hasHeal) {
+    if (["Marksman","Fighter","Assassin"].includes(myRole) && !adaptedBuild.includes("Sea Halberd"))
+      tryReplace("Haas's Claws","Sea Halberd","Anti-heal vs healer musuh");
+    if (["Mage","Support","Tank"].includes(myRole) && !adaptedBuild.includes("Necklace of Durance"))
+      tryReplace("Fleeting Time","Necklace of Durance","Anti-heal aura");
+  }
+
+  // CC boots
+  if (hasCC && !adaptedBuild.includes("Tough Boots")) {
+    const boots = ["Swift Boots","Arcane Boots","Magic Boots","Courage Mask"];
+    for (const b of boots) {
+      const i = adaptedBuild.indexOf(b);
+      if (i !== -1 && !swaps.find(x=>x.slot===i+1)) {
+        swaps.push({ slot:i+1, original:b, replacement:"Tough Boots", reason:"CC resist vs CC musuh" });
+        adaptedBuild[i] = "Tough Boots";
+        break;
+      }
+    }
+  }
+
+  // Magic resist
+  if (hasHeavyMagic && !adaptedBuild.includes("Athena's Shield") && !adaptedBuild.includes("Oracle")) {
+    if (["Marksman","Fighter","Tank","Support"].includes(myRole))
+      tryReplace("Antique Cuirass","Athena's Shield","Magic resist vs " + countMage + " mage musuh");
+  }
+
+  // Armor penetrasi vs tank banyak
+  if (hasHeavyTank) {
+    if (myRole==="Marksman" && !adaptedBuild.includes("Malefic Roar"))
+      tryReplace("Corrosion Scythe","Malefic Roar","Tembus armor " + countTank + " tank musuh");
+    if (myRole==="Mage" && !adaptedBuild.includes("Divine Glaive"))
+      tryReplace("Blood Wings","Divine Glaive","Magic pen vs tank musuh");
+    if (myRole==="Fighter" && !adaptedBuild.includes("Malefic Roar"))
+      tryReplace("Endless Battle","Malefic Roar","Penetrasi armor vs tank banyak");
+  }
+
+  // Survive vs assassin banyak
+  if (countAssassin >= 2) {
+    if (myRole==="Marksman") {
+      if (!adaptedBuild.includes("Wind of Nature")) tryReplace("Scarlet Phantom","Wind of Nature","Kebal fisik 2 detik vs burst assassin");
+      if (!adaptedBuild.includes("Immortality"))    tryReplace("Berserker's Fury","Immortality","Second life vs " + countAssassin + " assassin");
+    }
+    if (myRole==="Mage" && !adaptedBuild.includes("Immortality"))
+      tryReplace("Clock of Destiny","Immortality","Second life vs assassin dive");
+  }
+
+  // Physical komposisi berat (3+) — butuh survive
+  if (hasHeavyPhys) {
+    if (myRole==="Marksman") {
+      if (!adaptedBuild.includes("Wind of Nature")) tryReplace("Scarlet Phantom","Wind of Nature","Kebal fisik vs " + countPhysical + " hero fisik");
+      if (!adaptedBuild.includes("Immortality"))    tryReplace("Berserker's Fury","Immortality","Survive vs komposisi fisik berat");
+    }
+    if (myRole==="Mage" && !adaptedBuild.includes("Immortality"))
+      tryReplace("Enchanted Talisman","Immortality","Survive vs " + countPhysical + " hero fisik");
+    if (myRole==="Fighter" && !adaptedBuild.includes("Antique Cuirass"))
+      tryReplace("Hunter Strike","Antique Cuirass","Defense fisik vs " + countPhysical + " hero fisik");
+  }
+
+  // MM mirror — butuh damage output tinggi
+  if (countMM >= 2 && myRole==="Marksman" && !adaptedBuild.includes("Demon Hunter Sword"))
+    tryReplace("Haas's Claws","Demon Hunter Sword","% HP damage vs HP pool MM musuh");
+
+  return { original: baseBuild, adapted: adaptedBuild, swaps, threats, changed: swaps.length > 0 };
+}
+
+
+// ─── COUNTER ─────────────────────────────────────────────────────────────────
+// ─── LANE CONFIG ─────────────────────────────────────────────────────────────
+// Hero yang VALID di tiap lane berdasarkan meta ML
+const LANE_POOL = {
+  exp:    ["Chou","Paquito","Badang","Lapu-Lapu","X.Borg","Fredrinn","Zilong","Alucard","Ruby","Jawhead","Silvanna","Thamuz","Masha","Khaleed","Yu Zhong","Terizla","Dyrroth","Julian","Yin","Phoveus","Aulus","Martis","Balmond","Alpha","Leomord","Argus","Cici","Lukas","Wukong","Uranus","Grock","Hilda","Esmeralda","Guinevere","Sun","Barats","Belerick","Sora","Arlott","Freya","Minsitthar","Aldous","Kalea","Baxia"],
+  mid:    ["Kagura","Lunox","Lylia","Pharsa","Vale","Yve","Xavier","Eudora","Aurora","Cyclops","Odette","Gord","Harley","Vexana","Zhask","Chang'e","Cecilion","Valentina","Novaria","Nana","Alice","Kadita","Luo Yi","Valir","Zhuxin","Gusion","Selena","Karina","Helcurt","Guinevere","Julian","Esmeralda","Zetian","Harith","Ixia"],
+  gold:   ["Beatrix","Brody","Melissa","Moskov","Karrie","Clint","Granger","Lesley","Natan","Yi Sun-shin","Miya","Layla","Hanabi","Claude","Roger","Irithel","Kimmy","Wanwan","Bruno","Hanzo","Popol and Kupa","Ixia","Obsidia","Harith"],
+  jungle: ["Fanny","Ling","Lancelot","Hayabusa","Benedetta","Aamon","Joy","Suyou","Gusion","Karina","Selena","Natalia","Helcurt","Saber","Roger","Karrie","Yi Sun-shin","Barats","Baxia","Khufra","Jawhead","Chou","Paquito","X.Borg","Yu Zhong","Hirara","Arlott","Alucard","Zilong"],
+  roam:   ["Franco","Johnson","Tigreal","Khufra","Atlas","Akai","Grock","Baxia","Lolita","Gatotkaca","Minotaur","Hylos","Edith","Hilda","Gloo","Barats","Carmilla","Chip","Belerick","Estes","Angela","Rafaela","Diggie","Mathilda","Floryn","Kaja","Faramis","Uranus","Marcel","Kalea","Minsitthar","Johnson"]
+};
+
+const LANE_NAMES = {exp:"EXP Lane",mid:"Mid Lane",gold:"Gold Lane",jungle:"Jungle",roam:"Roam"};
+
+// Counter knowledge base — siapa counter siapa secara spesifik
+const COUNTER_KB = {
+  // Mobility/Dash heroes
+  "Fanny":       {counters:["Khufra","Franco","Atlas","Lolita","Popol and Kupa","Phoveus","Diggie","Chip"]},
+  "Ling":        {counters:["Khufra","Popol and Kupa","Phoveus","Franco","Lolita","Chip","Diggie"]},
+  "Lancelot":    {counters:["Esmeralda","Franco","Khufra","Atlas","Chip","Lolita"]},
+  "Hayabusa":    {counters:["Esmeralda","Valir","Atlas","Khufra","Franco"]},
+  "Benedetta":   {counters:["Franco","True damage","Burst mage","Chip","Khufra"]},
+  "Chou":        {counters:["Esmeralda","Jawhead","Kaja","Khufra","Phoveus"]},
+  "Joy":         {counters:["Khufra","Phoveus","Franco","Chip","True damage"]},
+  "Aamon":       {counters:["Franco","Khufra","True damage","Diggie","Chip"]},
+  // Marksmen
+  "Granger":     {counters:["Fanny","Saber","Uranus","Lancelot","Khufra","Lolita","Franco"]},
+  "Beatrix":     {counters:["Lolita","Franco","Khufra","Fanny","Saber","Chip"]},
+  "Brody":       {counters:["Lancelot","Gusion","Franco","Fanny","Joy","Chip"]},
+  "Melissa":     {counters:["Pharsa","Xavier","Granger","Lesley","Gord","Lolita","Natalia"]},
+  "Moskov":      {counters:["Lancelot","Franco","Fanny","Saber","Chip"]},
+  "Karrie":      {counters:["Masha","Chip","Hirara","Franco","Fanny","Lancelot"]},
+  "Lesley":      {counters:["Franco","Lancelot","Fanny","Saber","Natalia","Chip"]},
+  "Miya":        {counters:["Gatotkaca","Karina","Lylia","Franco","Fanny","Lancelot"]},
+  "Layla":       {counters:["Franco","Fanny","Lancelot","Saber","Natalia","Chip"]},
+  "Hanabi":      {counters:["Ixia","Joy","Beatrix","Franco","Natalia","Chip"]},
+  "Wanwan":      {counters:["Franco","Khufra","Fanny","Chip","Saber"]},
+  "Claude":      {counters:["Franco","Fanny","Lancelot","Burst mage","Chip"]},
+  "Yi Sun-shin": {counters:["Chip","Uranus","Baxia","Franco","Lolita"]},
+  "Natan":       {counters:["Franco","Lancelot","Fanny","Saber","Lolita"]},
+  "Bruno":       {counters:["Franco","Fanny","Lancelot","Saber","Chip"]},
+  "Irithel":     {counters:["Franco","Fanny","Lancelot","Saber","Chip"]},
+  "Clint":       {counters:["Fanny","Lancelot","Franco","Saber","Chip"]},
+  "Ixia":        {counters:["Yin","Lolita","Hanzo","Saber","Franco"]},
+  "Obsidia":     {counters:["High burst before scaling","Heavy CC chain","Franco","Saber"]},
+  "Popol and Kupa":{counters:["Ling","Jungle-heavy teams","Saber","Franco","Chip"]},
+  "Roger":       {counters:["CC heavy","Franco","Tank heavy","Chip"]},
+  "Hanzo":       {counters:["Saber near body","Franco","Khufra","Ixia"]},
+  // Fighters EXP
+  "Paquito":     {counters:["Esmeralda","Phoveus","Odette","Kaja","Hylos"]},
+  "Yu Zhong":    {counters:["Sea Halberd","Anti-heal","Karrie","Masha","Ixia"]},
+  "Dyrroth":     {counters:["Tigreal","Lylia","Minsitthar","Esmeralda","Kaja"]},
+  "Thamuz":      {counters:["Kite heavy","Karrie","Sea Halberd","Esmeralda","Masha"]},
+  "Masha":       {counters:["CC heavy","Esmeralda","Anti-heal","Franco"]},
+  "Aldous":      {counters:["Diggie","Franco","Early burst","Fanny","Chip"]},
+  "X.Borg":      {counters:["Diggie","CC heavy","High burst","Karrie","Chip"]},
+  "Fredrinn":    {counters:["True damage","High mobility","Diggie","Chip"]},
+  "Silvanna":    {counters:["Diggie","High mobility","CC immunity","Franco"]},
+  "Guinevere":   {counters:["Diggie","CC immunity","True damage","Franco","Chip"]},
+  "Alucard":     {counters:["Sea Halberd","CC heavy","Esmeralda","Masha"]},
+  "Zilong":      {counters:["CC heavy","Esmeralda","Tank heavy","Kaja"]},
+  "Ruby":        {counters:["Sea Halberd","High burst","Burst mage","Chip"]},
+  "Khaleed":     {counters:["CC heavy","Kite heavy","Anti-heal","Kaja"]},
+  "Badang":      {counters:["High mobility","Esmeralda","Long range","Chip"]},
+  "Terizla":     {counters:["High mobility","Kite heavy","True damage","Kaja"]},
+  "Yin":         {counters:["Diggie","CC during transform","True damage","Chip"]},
+  "Phoveus":     {counters:["No-dash heroes","Anti-heal","True damage","Kaja"]},
+  "Cici":        {counters:["CC heavy","Anti-heal","True damage","Chip"]},
+  "Sora":        {counters:["Phoveus","Khufra","Kaja","Franco","Chip"]},
+  "Arlott":      {counters:["High burst","CC heavy","Magic poke","Franco","Chip"]},
+  "Freya":       {counters:["CC heavy","Kite heavy","Ranged poke","Chip","Valir"]},
+  "Minsitthar":  {counters:["Ranged poke","Kite heavy","Late game scaling","Kaja"]},
+  "Lukas":       {counters:["CC heavy","True damage","Anti-heal","Chip","Kaja"]},
+  "Wukong":      {counters:["AOE skills","True damage","CC heavy","Franco"]},
+  "Julian":      {counters:["CC heavy","True damage","Esmeralda","Kaja"]},
+  "Leomord":     {counters:["CC heavy","Anti-heal","True damage","Chip"]},
+  // Mages Mid
+  "Kagura":      {counters:["High burst","Franco","Lancelot","Joy","Chip"]},
+  "Lunox":       {counters:["High burst","Lancelot","Gusion","Chip","Franco"]},
+  "Yve":         {counters:["High mobility","Franco","Fanny","Lancelot","Chip"]},
+  "Vale":        {counters:["High burst","Franco","High mobility","Chip","Lolita"]},
+  "Pharsa":      {counters:["High mobility","Franco","Fanny","Lancelot","Chip"]},
+  "Odette":      {counters:["Diggie","CC interrupts","High mobility","Franco","Chip"]},
+  "Lylia":       {counters:["High burst","Franco","Bane","Chip"]},
+  "Xavier":      {counters:["High mobility","Fanny","Lancelot","Franco","Chip"]},
+  "Chang'e":     {counters:["Lolita","Fanny","High mobility","Franco","Chip"]},
+  "Cyclops":     {counters:["High burst","Fanny","Lancelot","Franco","Chip"]},
+  "Cecilion":    {counters:["Early burst","Fanny","Lancelot","Franco","Chip"]},
+  "Valir":       {counters:["Long range","High mobility","Fanny","Lancelot","Chip"]},
+  "Kadita":      {counters:["High burst before cleanse","Fanny","Lancelot","Chip"]},
+  "Luo Yi":      {counters:["High mobility","Fanny","Lancelot","Spread teams","Chip"]},
+  "Novaria":     {counters:["High mobility","Fanny","Lancelot","Franco","Chip"]},
+  "Eudora":      {counters:["High mobility","Fanny","Lancelot","Franco","Chip"]},
+  "Aurora":      {counters:["High mobility","Fanny","Lancelot","Franco","Chip"]},
+  "Gusion":      {counters:["Esmeralda","Khufra","Franco","Chip","Lolita"]},
+  "Selena":      {counters:["High burst","Diggie","CC heavy","Chip","Franco"]},
+  "Harith":      {counters:["Granger","High burst","CC chain","Franco","Chip"]},
+  "Zetian":      {counters:["Fanny","Saber","Ling","Guinevere","High mobility","Chip"]},
+  "Zhuxin":      {counters:["High mobility","Fanny","Lancelot","Franco","Chip"]},
+  "Valentina":   {counters:["Non-ult reliant teams","Assassins","Franco","Chip"]},
+  "Harley":      {counters:["CC heavy","Esmeralda","Franco","Chip"]},
+  // Tanks/Roam
+  "Franco":      {counters:["Diggie","Vale","Kagura","Flicker","Chip"]},
+  "Johnson":     {counters:["Paquito","Chou","Jawhead","High burst","Chip"]},
+  "Tigreal":     {counters:["Diggie","Valir","High mobility","Chip"]},
+  "Khufra":      {counters:["Diggie","Atlas","Valir","Flicker","Chip"]},
+  "Atlas":       {counters:["Diggie","Purify","Franco","Flicker","Chip"]},
+  "Lolita":      {counters:["Melee heavy","True damage","CC","Chip"]},
+  "Uranus":      {counters:["Sea Halberd","Necklace of Durance","Burst mage","Karrie"]},
+  "Baxia":       {counters:["High burst","True damage","CC heavy","Chip"]},
+  "Carmilla":    {counters:["High mobility","Spread teams","True damage","Chip"]},
+  "Grock":       {counters:["Diggie","High mobility","Esmeralda","Chip"]},
+  "Chip":        {counters:["High mobility","Burst before portals","Diggie","Valir"]},
+  "Marcel":      {counters:["Ranged poke before setup","Burst before traps land","Diggie","Valir"]},
+  "Kalea":       {counters:["Burst mage before engage","Magic resistance early","Diggie","High mobility"]},
+  // Supports
+  "Estes":       {counters:["Sea Halberd","Necklace of Durance","Bane","Anti-heal"]},
+  "Angela":      {counters:["Anti-heal","True damage","Atlas","Chip"]},
+  "Diggie":      {counters:["High burst","True damage","Anti-shield","Chip"]},
+  "Kaja":        {counters:["Diggie","Purify","High burst","Chip"]},
+  "Mathilda":    {counters:["Anti-heal","CC heavy","Franco","Chip"]},
+  "Floryn":      {counters:["Yin","Nolan","Ixia","Anti-heal","Chip"]},
+  "Faramis":     {counters:["Split push","High burst","Anti-heal","Chip"]},
+  // Others
+  "Gord":        {counters:["Yin","Helcurt","Saber","Chip","High mobility"]},
+  "Nana":        {counters:["Hylos","Yi Sun-shin","Akai","High mobility","Chip"]},
+  "Minotaur":    {counters:["Valentina","Ixia","Alice","Anti-heal","Chip"]},
+  "Suyou":       {counters:["Chip","Harith","Odette","CC heavy"]},
+  "Hirara":      {counters:["CC heavy","Tanky frontline","Chip","Franco"]},
+};
+
+let enemyPicks = [];
+const MAX_ENEMY_PICKS = 5;
+let currentLane = "exp";
+
+function setLane(lane, btn) {
+  currentLane = lane;
+  document.querySelectorAll(".lane-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderSmartCounter();
+}
+
+function renderCounterSearch() {
+  const q = document.getElementById("counter-search").value.toLowerCase();
+  const res = document.getElementById("counter-search-results");
+  if (!q) { res.innerHTML=""; return; }
+  document.getElementById("counter-empty").style.display="none";
+  const filtered = HEROES.filter(h => h.name.toLowerCase().includes(q) && !enemyPicks.includes(h.name)).slice(0,12);
+  res.innerHTML = filtered.map(h=>`
+    <div class="hero-card" style="text-align:center" onclick="addEnemyPick('${h.name}')" onmouseenter="this.style.borderColor='#ef444444'" onmouseleave="this.style.borderColor='var(--border)'">
+      <div style="font-size:28px">${h.img}</div>
+      <div style="font-size:13px;font-weight:700;color:#f1f5f9;margin-top:6px">${h.name}</div>
+      <div style="font-size:11px;color:${ROLE_COLORS[h.role]||"#94a3b8"}">${h.role}</div>
+    </div>`).join("");
+}
+
+function addEnemyPick(name) {
+  if (enemyPicks.length >= MAX_ENEMY_PICKS || enemyPicks.includes(name)) return;
+  enemyPicks.push(name);
+  document.getElementById("counter-search").value = "";
+  document.getElementById("counter-search-results").innerHTML = "";
+  document.getElementById("counter-empty").style.display = "none";
+  renderEnemyPicks();
+  renderSmartCounter();
+}
+
+function removeEnemyPick(name) {
+  enemyPicks = enemyPicks.filter(x=>x!==name);
+  renderEnemyPicks();
+  renderSmartCounter();
+  if (enemyPicks.length===0) { document.getElementById("counter-result").innerHTML=""; document.getElementById("counter-empty").style.display="block"; }
+}
+
+// Nebak lane mana di tim musuh yang kemungkinan BELUM mereka isi, berdasarkan
+// pool hero per-lane (LANE_POOL). Kalau nggak ada satupun hero musuh yang
+// kepake di lane tersebut, lane itu ditandai sebagai "kemungkinan kosong".
+function guessOpenLanes(enemyPicksArr) {
+  if (!enemyPicksArr.length) return Object.keys(LANE_POOL);
+  return Object.keys(LANE_POOL).filter(key => {
+    const pool = LANE_POOL[key] || [];
+    return !enemyPicksArr.some(name => pool.includes(name));
+  });
+}
+
+function renderEnemyPicks() {
+  let slotsHtml = "";
+  for (let i=0;i<MAX_ENEMY_PICKS;i++) {
+    const name = enemyPicks[i];
+    if (name) {
+      const h = HEROES.find(x=>x.name===name);
+      slotsHtml += `<div class="draft-slot filled" onclick="removeEnemyPick('${name}')" title="Klik buat hapus">
+        <span class="slot-remove">✕</span>
+        <div style="font-size:24px">${h?h.img:"❓"}</div>
+        <div style="font-size:10px;font-weight:700;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${name}</div>
+      </div>`;
+    } else {
+      slotsHtml += `<div class="draft-slot empty"><div style="font-size:18px;opacity:.5">?</div><div style="font-size:9px">Kosong</div></div>`;
+    }
+  }
+  document.getElementById("enemy-picks").innerHTML = slotsHtml;
+  const label = document.getElementById("draft-progress-label");
+  if (label) label.textContent = enemyPicks.length + "/" + MAX_ENEMY_PICKS + " dipilih";
+}
+
+// Matriks keunggulan role klasik MLBB (dipakai sebagai skor dasar yang SELALU
+// bergantung pada role musuh yang dipilih, biar rekomendasi ga templat/statis)
+const ROLE_ADV = {
+  Marksman: {Tank:3, Fighter:1, Mage:1, Support:1, Assassin:-1, Marksman:0},
+  Assassin: {Mage:3, Marksman:3, Support:2, Fighter:0, Tank:-2, Assassin:0},
+  Mage:     {Fighter:2, Marksman:1, Tank:1, Support:1, Assassin:-1, Mage:0},
+  Fighter:  {Tank:2, Mage:1, Support:1, Marksman:-1, Assassin:0, Fighter:0},
+  Tank:     {Assassin:2, Marksman:1, Mage:1, Fighter:0, Support:0, Tank:0},
+  Support:  {Fighter:0, Marksman:0, Mage:0, Assassin:0, Tank:0, Support:0}
+};
+
+// Aturan pencocokan "kelemahan spesifik musuh" (dari field counteredBy asli
+// tiap hero, yang beda-beda walau rolenya sama) lawan "specialty" kandidat.
+// Ini yang bikin sesama Mage atau sesama Fighter EXP tetap bisa dibedain,
+// karena counteredBy tiap hero memang unik, ga generic per-role.
+const TRAIT_RULES = [
+  { triggers: ["cc heavy","cc teams","cc chains","cc interrupts","aoe cc","heavy cc"],
+    test: s => (s.includes("cc") && !s.includes("anti-cc")) || ["crowd control","prison","airborne","freeze","knockback","puppet"].some(x=>s.includes(x)),
+    weight: 3, label: "Modal CC buat manfaatin kelemahan" },
+  { triggers: ["high burst","burst mage","burst mages","burst assassins","magic burst","magic poke","early game burst","early burst"],
+    test: s => s.includes("burst"),
+    weight: 3, label: "Burst pas musuh emang lemah ke burst" },
+  { triggers: ["high mobility"],
+    test: s => s.includes("mobil") || s.includes("dash") || s.includes("chase"),
+    weight: 3, label: "Mobilitas tinggi nge-punish kelemahan" },
+  { triggers: ["long range","ranged poke","kite heavy"],
+    test: s => s.includes("poke") || s.includes("long range") || s.includes("global"),
+    weight: 3, label: "Poke jarak jauh nge-punish kelemahan" },
+  { triggers: ["melee heavy"],
+    test: s => s.includes("mobil") || s.includes("dash") || s.includes("cleanse"),
+    weight: 2, label: "Gap-closer buat manfaatin kelemahan" },
+  { triggers: ["aoe skills"],
+    test: s => s.includes("aoe"),
+    weight: 2, label: "AoE buat manfaatin kelemahan" }
+];
+
+// Helper: score hero dari pool tertentu vs enemy picks
+function scorePoolVsEnemies(pool, enemyPicksArr) {
+  return pool.map(heroName => {
+    const h = HEROES.find(x=>x.name===heroName);
+    if (!h || enemyPicksArr.includes(heroName)) return null;
+    let score = 0;
+    let reasons = [];
+    enemyPicksArr.forEach(eName => {
+      const enemy = HEROES.find(x=>x.name===eName);
+      if (!enemy) return;
+      const kb = COUNTER_KB[eName];
+      if (kb) {
+        const isKbCounter = kb.counters.some(c =>
+          heroName.toLowerCase().includes(c.toLowerCase()) ||
+          c.toLowerCase().includes(heroName.toLowerCase())
+        );
+        if (isKbCounter) { score += 5; reasons.push("Hard counter vs " + eName); }
+      }
+      const isDirectCounter = enemy.counteredBy.some(c =>
+        heroName.toLowerCase().includes(c.toLowerCase()) ||
+        c.toLowerCase().includes(heroName.toLowerCase())
+      );
+      if (isDirectCounter) { score += 4; reasons.push("Counter " + eName); }
+      const heroCountersEnemy = h.counters.some(c =>
+        eName.toLowerCase().includes(c.toLowerCase()) ||
+        c.toLowerCase().includes(eName.toLowerCase()) ||
+        c.toLowerCase().includes(enemy.role.toLowerCase())
+      );
+      if (heroCountersEnemy) { score += 3; reasons.push("Unggul vs " + eName); }
+      const eSpec = (enemy.specialty||"").toLowerCase();
+      const hSpec = (h.specialty||"").toLowerCase();
+
+      // FIX: kelemahan spesifik tiap musuh (field counteredBy) beda-beda
+      // walaupun rolenya sama (mis. sesama Mage, sesama Fighter di EXP).
+      // Dulu skor cuma naik dari bonus generic per-ROLE (rata buat semua
+      // musuh di role itu) jadi top pick-nya kebaca SAMA terus. Sekarang
+      // dicocokin ke kelemahan SPESIFIK musuh tsb berdasarkan data asli.
+      const eCounteredByText = (enemy.counteredBy||[]).join(" | ").toLowerCase();
+      TRAIT_RULES.forEach(rule => {
+        if (rule.triggers.some(t => eCounteredByText.includes(t)) && rule.test(hSpec)) {
+          score += rule.weight;
+          reasons.push(rule.label + " vs " + eName);
+        }
+      });
+
+      if (eSpec.includes("dash") && (h.name==="Khufra"||h.name==="Phoveus"||h.name==="Lolita")) { score+=4; reasons.push("Stop dash musuh"); }
+      if (eSpec.includes("regen") && h.name==="Baxia") { score+=4; reasons.push("Passive -50% regen musuh"); }
+      if (eSpec.includes("shield") && (h.name==="Masha"||h.name==="Dyrroth")) { score+=3; reasons.push("Anti-shield"); }
+      if (eSpec.includes("cc") && (h.name==="Diggie"||h.name==="Kadita")) { score+=3; reasons.push("Kebal CC"); }
+      if (enemy.role==="Marksman" && (h.name==="Natalia"||h.name==="Helcurt")) { score+=3; reasons.push("Killer Marksman"); }
+      if (eSpec.includes("channel") && (h.name==="Franco"||h.name==="Chou"||h.name==="Jawhead")) { score+=2; reasons.push("Interrupt channel ult"); }
+      if (eSpec.includes("stealth") && (h.name==="Saber"||h.name==="Helcurt")) { score+=2; reasons.push("Counter stealth"); }
+
+      // FIX: skor dasar dari matriks role (selalu jalan, ga peduli nama hero
+      // ada di KB atau ngga — ini akar bug "jawaban templat" sebelumnya,
+      // karena dulu kalau nama musuh ga ketemu di KB/counteredBy, skor = 0
+      // terus fallback ke 3 hero pertama di pool, SELALU SAMA setiap musuh)
+      const roleAdv = (ROLE_ADV[h.role]||{})[enemy.role] || 0;
+      if (roleAdv > 0) { score += roleAdv; reasons.push(h.role+" unggul vs "+enemy.role); }
+
+      // FIX: manfaatkan field "specialty" yang udah ada di data hero
+      // (mis. "Anti-tank", "Anti-melee/DPS", "Anti-Regen") tapi sebelumnya
+      // ga pernah dicek sama sekali di scoring
+      if (hSpec.includes("anti-tank") && enemy.role==="Tank") { score+=4; reasons.push("Spesialis anti-Tank"); }
+      if (hSpec.includes("anti-melee") && ["Fighter","Assassin","Tank"].includes(enemy.role)) { score+=3; reasons.push("Anti-melee vs "+enemy.role); }
+      if (hSpec.includes("anti-regen") && eSpec.includes("regen")) { score+=4; reasons.push("Counter regen "+eName); }
+      if (hSpec.includes("burst") && enemy.role==="Tank") { score+=1; reasons.push("Burst buat tembus Tank"); }
+    });
+
+    // FIX/UPDATE: ikutin Patch 2.1.88 (Season 41) — hero yang baru dibuff
+    // dapet sedikit bonus skor (lagi kuat dipakai musim ini), yang baru
+    // dinerf dikurangin dikit (tetep oke, tapi jangan dijagoin buta-buta).
+    const patch = PATCH_CHANGES[h.name];
+    if (patch) {
+      if (patch.type === "buff") { score += 2; reasons.push("🔥 Lagi kuat usai Patch " + PATCH_INFO.version); }
+      else if (patch.type === "nerf") { score -= 1; }
+    }
+
+    if (score === 0) return null;
+    reasons = [...new Set(reasons)];
+    return { h, score, reasons };
+  }).filter(Boolean).sort((a,b)=>b.score-a.score);
+}
+
+function renderSmartCounter() {
+  const el = document.getElementById("counter-result");
+  const hintEl = document.getElementById("draft-hint");
+  const emptyEl = document.getElementById("counter-empty");
+  if (enemyPicks.length === 0) {
+    el.innerHTML = "";
+    if (hintEl) hintEl.innerHTML = "";
+    if (emptyEl) emptyEl.style.display = "block";
+    return;
+  }
+  if (emptyEl) emptyEl.style.display = "none";
+  if (hintEl) hintEl.innerHTML = "";
+  // Trigger AI counter advisor
+  fetchAICounter();
+}
+
+let aiCounterAbort = null;
+
+async function fetchAICounter() {
+  const el = document.getElementById("counter-result");
+
+  // Loading state
+  el.innerHTML = '<div style="text-align:center;padding:40px 20px">' +
+    '<div style="font-size:40px;margin-bottom:12px;animation:spin 1s linear infinite;display:inline-block">⚡</div>' +
+    '<div style="color:#22d3ee;font-weight:800;font-size:15px;margin-bottom:6px">AI Advisor sedang analisis komposisi musuh...</div>' +
+    '<div style="color:var(--muted);font-size:12px">Menggunakan data meta Season 41 Patch 2.1.88</div>' +
+  '</div>';
+
+  const myLaneLabel = {gold:"Gold Lane",exp:"EXP Lane",mid:"Mid Lane",jungle:"Jungle",roam:"Roam/Support"}[myLane] || myLane;
+  const myHeroText = myHero ? "Hero yang saya pakai: " + myHero + "." : "Saya belum memilih hero.";
+
+  const prompt = "Kamu adalah ML (Mobile Legends) expert coach profesional. " +
+    "Data match: Musuh pick: " + enemyPicks.join(", ") + ". " +
+    "Lane saya: " + myLaneLabel + ". " + myHeroText + " " +
+    "Berikan analisis dalam format JSON berikut (HANYA JSON, tanpa markdown, tanpa backtick):\n" +
+    "{\n" +
+    "  \"threats\": [{\"icon\":\"emoji\",\"text\":\"ancaman singkat\",\"color\":\"hex\"}],\n" +
+    "  \"myLaneCounters\": [{\"hero\":\"nama hero\",\"role\":\"role\",\"reasons\":[\"alasan1\",\"alasan2\"],\"tips\":\"tips singkat 1 kalimat\",\"build\":[\"item1\",\"item2\",\"item3\",\"item4\",\"item5\",\"item6\"]}],\n" +
+    "  \"otherLanes\": [{\"lane\":\"nama lane\",\"icon\":\"emoji\",\"color\":\"hex\",\"heroes\":[{\"hero\":\"nama\",\"role\":\"role\",\"reasons\":[\"r1\"],\"tips\":\"tips\"}]}],\n" +
+    (myHero ? "  \"adaptiveBuild\": {\"hero\":\"" + myHero + "\",\"build\":[\"item1\",\"item2\",\"item3\",\"item4\",\"item5\",\"item6\"],\"swaps\":[{\"slot\":1,\"from\":\"item lama\",\"to\":\"item baru\",\"reason\":\"alasan\"}]},\n" : "") +
+    "  \"strategy\": \"satu paragraf strategi tim 2-3 kalimat\"\n" +
+    "}\n\n" +
+    "Rules:\n" +
+    "- myLaneCounters: 3 hero counter terbaik untuk lane SAYA (" + myLaneLabel + ") vs musuh tsb, AKURAT berdasarkan meta ML Season 41\n" +
+    "- otherLanes: counter untuk 4 lane lain (Mid, EXP, Gold, Jungle, Roam — kecuali lane saya), masing-masing 2-3 hero\n" +
+    "- build item HARUS pakai nama item ML yang valid (Malefic Roar, Blade of Despair, dll)\n" +
+    (myHero ? "- adaptiveBuild: build " + myHero + " yang DIMODIFIKASI khusus counter " + enemyPicks.join(", ") + ". Tulis HANYA item yang BERUBAH dari default di swaps\n" : "") +
+    "- SEMUA dalam Bahasa Indonesia\n" +
+    "- threats: identifikasi 2-4 ancaman utama dari komposisi musuh\n" +
+    "- JANGAN tulis hero yang ada di enemy picks sebagai counter";
+
+  try {
+    const resp = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await resp.json();
+    if (!data.content || !data.content[0]) throw new Error("No content");
+    let raw = data.content.map(i => i.text || "").join("");
+    raw = raw.replace(/```json|```/g, "").trim();
+    // extract JSON object
+    const jsonStart = raw.indexOf("{");
+    const jsonEnd = raw.lastIndexOf("}");
+    if (jsonStart === -1 || jsonEnd === -1) throw new Error("No JSON found");
+    const parsed = JSON.parse(raw.substring(jsonStart, jsonEnd + 1));
+    renderAICounterResult(parsed);
+  } catch (err) {
+    el.innerHTML = '<div style="background:#ef444422;border:1px solid #ef444444;border-radius:12px;padding:20px;text-align:center">' +
+      '<div style="font-size:32px;margin-bottom:8px">⚠️</div>' +
+      '<div style="color:#f87171;font-weight:700;margin-bottom:6px">Gagal terhubung ke AI Advisor</div>' +
+      '<div style="color:var(--muted);font-size:12px;margin-bottom:14px">' + err.message + '</div>' +
+      '<button class="btn" onclick="fetchAICounter()">🔄 Coba Lagi</button>' +
+    '</div>';
+  }
+}
+
+function renderAICounterResult(data) {
+  const el = document.getElementById("counter-result");
+  const myLaneLabel = {gold:"Gold Lane",exp:"EXP Lane",mid:"Mid Lane",jungle:"Jungle",roam:"Roam/Support"}[myLane] || myLane;
+  const laneIcon = {gold:"🏹",exp:"🛡️",mid:"🔮",jungle:"🌿",roam:"⚓"}[myLane] || "🎯";
+  const laneColor = {gold:"#fb923c",exp:"#f87171",mid:"#c084fc",jungle:"#a78bfa",roam:"#60a5fa"}[myLane] || "#22d3ee";
+  const ROLE_C = {Tank:"#60a5fa",Fighter:"#f87171",Assassin:"#a78bfa",Mage:"#c084fc",Marksman:"#fb923c",Support:"#34d399"};
+  const medals = ["🥇","🥈","🥉"];
+
+  let html = "";
+
+  // ── Adaptive Build Card (jika myHero dipilih) ──
+  if (myHero && data.adaptiveBuild) {
+    const ab = data.adaptiveBuild;
+    const swapSlots = new Set((ab.swaps||[]).map(s=>s.slot-1));
+    const threats = data.threats || [];
+    html += '<div class="card" style="margin-bottom:16px;border-color:#22d3ee55;background:linear-gradient(135deg,#071520,#040c14)">' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">' +
+        '<span style="font-size:32px">🧬</span>' +
+        '<div>' +
+          '<div style="font-size:10px;color:#22d3ee;font-weight:800;letter-spacing:1.5px;text-transform:uppercase">🤖 Build Adaptif AI</div>' +
+          '<div style="font-weight:900;font-size:16px;color:#f1f5f9">' + myHero + ' vs ' + enemyPicks.join(" + ") + '</div>' +
+        '</div>' +
+      '</div>' +
+      // threats
+      (threats.length ? '<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px">' +
+        threats.map(t=>'<span style="background:'+t.color+'22;border:1px solid '+t.color+'44;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:'+t.color+'">'+t.icon+' '+t.text+'</span>').join("") +
+      '</div>' : '') +
+      // build items
+      '<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:10px">' +
+        (ab.build||[]).map((item,i) => {
+          const changed = swapSlots.has(i);
+          const c = changed ? "#22d3ee" : "#94a3b8";
+          return '<span style="display:inline-flex;align-items:center;gap:4px;background:'+c+'15;border:1px solid '+c+'44;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;color:'+c+'">' +
+            '<span style="background:'+c+';color:#000;border-radius:50%;width:14px;height:14px;font-size:9px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0">'+(i+1)+'</span>' +
+            item +
+            (changed?'<span style="font-size:8px;background:#22d3ee33;border-radius:3px;padding:1px 3px">SWAP</span>':'') +
+          '</span>' + (i<(ab.build.length-1)?'<span style="color:#334155">›</span>':'');
+        }).join("") +
+      '</div>' +
+      // swaps
+      ((ab.swaps||[]).length ? '<div style="border-top:1px solid #1a2540;padding-top:10px">' +
+        '<div style="font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;margin-bottom:6px">🔄 PERUBAHAN DARI BUILD DEFAULT</div>' +
+        (ab.swaps||[]).map(s=>'<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:12px;flex-wrap:wrap">' +
+          '<span style="color:var(--muted);font-size:10px;font-weight:700;min-width:18px">S'+s.slot+'</span>' +
+          '<span style="color:#64748b;text-decoration:line-through">'+s.from+'</span>' +
+          '<span style="color:#22d3ee;font-size:14px">→</span>' +
+          '<span style="color:#22d3ee;font-weight:700">'+s.to+'</span>' +
+          '<span style="color:var(--muted);font-size:10px">— '+s.reason+'</span>' +
+        '</div>').join("") +
+      '</div>' :
+        '<div style="border-top:1px solid #1a2540;padding-top:8px;font-size:12px;color:#34d399;font-weight:700">✅ Build default sudah optimal vs komposisi musuh ini!</div>') +
+    '</div>';
+  }
+
+  // ── My Lane Counter (prioritas utama) ──
+  if (data.myLaneCounters && data.myLaneCounters.length) {
+    html += '<div class="card" style="margin-bottom:14px;border-color:'+laneColor+'99;box-shadow:0 0 20px '+laneColor+'22">' +
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">' +
+        '<span style="font-size:18px">'+laneIcon+'</span>' +
+        '<span style="font-weight:900;font-size:15px;color:'+laneColor+'">'+myLaneLabel+'</span>' +
+        '<span style="font-size:11px;background:'+laneColor+'22;color:'+laneColor+';border:1px solid '+laneColor+'55;border-radius:20px;padding:2px 10px;font-weight:800">⭐ LANE KAMU</span>' +
+        '<span style="margin-left:auto;font-size:10px;color:var(--muted);background:#1a2540;border-radius:6px;padding:3px 8px">🤖 AI Analysis</span>' +
+      '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px">';
+    data.myLaneCounters.slice(0,3).forEach((item, i) => {
+      const rc = ROLE_C[item.role] || "#94a3b8";
+      const build = item.build || [];
+      html += '<div style="background:var(--bg2);border-radius:10px;padding:10px 12px;border:1px solid '+(i===0?laneColor+'55':'var(--border)')+'">' +
+        '<div style="display:flex;align-items:center;gap:10px">' +
+          '<div style="font-size:24px">'+medals[i]+'</div>' +
+          '<div style="flex:1;min-width:0">' +
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">' +
+              '<span style="font-weight:800;font-size:15px;color:#f1f5f9">'+item.hero+'</span>' +
+              '<span style="font-size:10px;background:'+rc+'22;color:'+rc+';border:1px solid '+rc+'44;border-radius:20px;padding:1px 7px">'+item.role+'</span>' +
+            '</div>' +
+            ((item.reasons||[]).length ? '<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:4px">' +
+              (item.reasons||[]).map(r=>'<span style="background:'+laneColor+'18;color:'+laneColor+';border:1px solid '+laneColor+'33;border-radius:5px;padding:1px 7px;font-size:10px;font-weight:700">✓ '+r+'</span>').join("") +
+            '</div>' : '') +
+            '<div style="font-size:11px;color:var(--muted);line-height:1.4">💡 '+item.tips+'</div>' +
+          '</div>' +
+        '</div>' +
+        (build.length ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">' +
+          '<div style="font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:700;letter-spacing:1px">BUILD</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:4px">' +
+            build.map(b=>'<span style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:600;color:#94a3b8">'+b+'</span>').join("") +
+          '</div>' +
+        '</div>' : '') +
+      '</div>';
+    });
+    html += '</div></div>';
+  }
+
+  // ── Other Lanes ──
+  if (data.otherLanes && data.otherLanes.length) {
+    data.otherLanes.forEach(lane => {
+      const c = lane.color || "#64748b";
+      html += '<div class="card" style="margin-bottom:12px;border-color:'+c+'33">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">' +
+          '<span style="font-size:16px">'+lane.icon+'</span>' +
+          '<span style="font-weight:800;font-size:14px;color:'+c+'">'+lane.lane+'</span>' +
+          '<span style="margin-left:auto;font-size:10px;color:var(--muted)">🤖 AI</span>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:6px">';
+      (lane.heroes||[]).slice(0,3).forEach((item, i) => {
+        const rc = ROLE_C[item.role] || "#94a3b8";
+        html += '<div style="background:var(--bg2);border-radius:8px;padding:8px 10px;border:1px solid '+(i===0?c+'44':'var(--border)')+'">' +
+          '<div style="display:flex;align-items:center;gap:8px">' +
+            '<span style="font-size:13px;min-width:20px">'+medals[i]+'</span>' +
+            '<div style="flex:1;min-width:0">' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px">' +
+                '<span style="font-weight:700;font-size:13px;color:#f1f5f9">'+item.hero+'</span>' +
+                '<span style="font-size:10px;background:'+rc+'22;color:'+rc+';border:1px solid '+rc+'44;border-radius:20px;padding:1px 6px">'+item.role+'</span>' +
+              '</div>' +
+              ((item.reasons||[]).length ? '<div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:3px">' +
+                (item.reasons||[]).slice(0,2).map(r=>'<span style="background:'+c+'18;color:'+c+';border:1px solid '+c+'33;border-radius:5px;padding:1px 6px;font-size:10px;font-weight:600">✓ '+r+'</span>').join("") +
+              '</div>' : '') +
+              '<div style="font-size:10px;color:var(--muted);line-height:1.4">'+item.tips+'</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      });
+      html += '</div></div>';
+    });
+  }
+
+  // ── Strategy Note ──
+  if (data.strategy) {
+    html += '<div class="card" style="margin-bottom:12px;border-color:#34d39933;background:#34d39908">' +
+      '<div style="font-size:11px;color:#34d399;font-weight:800;letter-spacing:1px;margin-bottom:6px">📋 STRATEGI TIM</div>' +
+      '<div style="font-size:13px;color:#cbd5e1;line-height:1.6">'+data.strategy+'</div>' +
+    '</div>';
+  }
+
+  // ── Powered by badge ──
+  html += '<div style="text-align:center;padding:8px;font-size:10px;color:#334155">⚡ Powered by Claude AI · Meta Season 41 · Patch 2.1.88</div>';
+
+  el.innerHTML = html;
+}
+
+
+// ─── QUIZ ─────────────────────────────────────────────────────────────────────
+let quizIdx = 0, quizScore = 0, quizSelected = null;
+
+function initQuiz() { quizIdx=0; quizScore=0; quizSelected=null; renderQuiz(); }
+
+function renderQuiz() {
+  const total = MINIMAP_QUIZ.length;
+  if (quizIdx >= total) {
+    document.getElementById("quiz-score-display").textContent = `Score: ${quizScore}/${total}`;
+    document.getElementById("quiz-progress").style.width = "100%";
+    const grade = quizScore>=12?"🏆 Rank Legend Material!":quizScore>=9?"⭐ Solid Game Sense!":quizScore>=6?"📚 Keep Practicing!":"🔰 Start from Basics!";
+    document.getElementById("quiz-card").innerHTML = `
+      <div style="text-align:center;padding:20px 0">
+        <div style="font-size:60px;margin-bottom:16px">${quizScore>=12?"🏆":quizScore>=9?"⭐":quizScore>=6?"📚":"🔰"}</div>
+        <h2 style="color:var(--gold);font-weight:900">${grade}</h2>
+        <div style="font-size:48px;font-weight:900;color:#f1f5f9;margin:16px 0">${quizScore}<span style="font-size:24px;color:var(--muted)">/${total}</span></div>
+        <p style="color:var(--muted2);margin-bottom:24px">Jawaban benar dari total ${total} soal</p>
+        <button class="btn" onclick="initQuiz()" style="padding:12px 40px">🔄 Ulangi Quiz</button>
+      </div>`;
+    return;
+  }
+  const q = MINIMAP_QUIZ[quizIdx];
+  document.getElementById("quiz-score-display").textContent = `${quizIdx+1}/${total} • Score: ${quizScore}`;
+  document.getElementById("quiz-progress").style.width = `${((quizIdx+1)/total)*100}%`;
+  document.getElementById("quiz-card").innerHTML = `
+    <div style="font-size:40px;text-align:center;margin-bottom:12px">${q.img}</div>
+    <h3 style="color:#f1f5f9;text-align:center;margin-bottom:24px;line-height:1.5">${q.question}</h3>
+    <div id="quiz-opts">
+      ${q.options.map((opt,i)=>`<button class="quiz-opt" onclick="chooseQuiz(${i})" id="qopt-${i}"><b>${["A","B","C","D"][i]}.</b> ${opt}</button>`).join("")}
+    </div>
+    <div id="quiz-explain" style="display:none;margin-top:16px;padding:12px;background:var(--bg2);border-radius:8px;border-left:3px solid var(--gold)"></div>
+    <button id="quiz-next-btn" class="btn" onclick="nextQuiz()" style="width:100%;margin-top:16px;padding:12px;display:none">${quizIdx+1>=total?"Lihat Hasil":"Lanjut →"}</button>`;
+}
+
+function chooseQuiz(i) {
+  if (quizSelected !== null) return;
+  quizSelected = i;
+  const q = MINIMAP_QUIZ[quizIdx];
+  if (i===q.answer) quizScore++;
+  document.querySelectorAll(".quiz-opt").forEach((btn,idx) => {
+    if (idx===q.answer) btn.classList.add("correct");
+    else if (idx===i&&i!==q.answer) btn.classList.add("wrong");
+    btn.onclick=null;
+  });
+  const ex = document.getElementById("quiz-explain");
+  ex.innerHTML = `💡 ${q.explanation}`; ex.style.display="block";
+  document.getElementById("quiz-next-btn").style.display="block";
+}
+
+function nextQuiz() { quizIdx++; quizSelected=null; renderQuiz(); }
+
+// ─── TIMER ────────────────────────────────────────────────────────────────────
+let gameTime = 0, timerRunning = false, timerInterval = null;
+let alertedKeys = {};
+
+function fmt(s) { return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; }
+
+function initTimer() { renderObjGrid(); }
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  document.getElementById("timer-btn").textContent = timerRunning ? "⏸ Pause" : "▶ Start";
+  if (timerRunning) {
+    timerInterval = setInterval(() => {
+      gameTime++;
+      document.getElementById("timer-display").textContent = fmt(gameTime);
+      checkAlerts();
+      renderObjGrid();
+    }, 1000);
+  } else clearInterval(timerInterval);
+}
+
+function resetTimer() {
+  clearInterval(timerInterval); timerRunning=false; gameTime=0; alertedKeys={};
+  document.getElementById("timer-btn").textContent = "▶ Start";
+  document.getElementById("timer-display").textContent = "00:00";
+  document.getElementById("timer-alerts").innerHTML = "";
+  renderObjGrid();
+}
+
+function adjustTime(d) { gameTime = Math.max(0, gameTime+d); document.getElementById("timer-display").textContent = fmt(gameTime); renderObjGrid(); }
+
+function checkAlerts() {
+  OBJECTIVES.forEach(obj => {
+    const spawn = obj.spawnMin*60;
+    let t = spawn;
+    while (t <= gameTime+60) {
+      const warnKey = `${obj.name}-${t}-warn`;
+      const spawnKey = `${obj.name}-${t}-spawn`;
+      if (gameTime === t-30 && !alertedKeys[warnKey]) {
+        alertedKeys[warnKey]=true;
+        addAlert(`⚠️ ${obj.icon} ${obj.name} spawn dalam 30 detik!`, obj.color, false);
+      }
+      if (gameTime === t && !alertedKeys[spawnKey]) {
+        alertedKeys[spawnKey]=true;
+        addAlert(`🎯 ${obj.icon} ${obj.name} SPAWN SEKARANG!`, obj.color, true);
+      }
+      t += obj.respawnSec;
+    }
+  });
+}
+
+function addAlert(msg, color, big) {
+  const el = document.getElementById("timer-alerts");
+  const div = document.createElement("div");
+  div.className = "alert-box";
+  div.style.cssText = `background:${color}22;border:1px solid ${color}44;color:${color};font-size:${big?16:14}px`;
+  div.textContent = msg;
+  el.prepend(div);
+  const alerts = el.children;
+  if (alerts.length > 5) el.removeChild(alerts[alerts.length-1]);
+}
+
+function renderObjGrid() {
+  document.getElementById("obj-grid").innerHTML = OBJECTIVES.map(obj => {
+    const spawn = obj.spawnMin*60;
+    let nextSpawn = spawn;
+    if (gameTime >= spawn) {
+      const elapsed = gameTime - spawn;
+      const cycles = Math.floor(elapsed/obj.respawnSec);
+      nextSpawn = spawn + (cycles+1)*obj.respawnSec;
+      if (elapsed % obj.respawnSec === 0) nextSpawn = spawn + cycles*obj.respawnSec;
+    }
+    const timeLeft = nextSpawn - gameTime;
+    const isUp = gameTime >= spawn && (gameTime-spawn)%obj.respawnSec===0;
+    const urgent = timeLeft<=30&&timeLeft>0&&gameTime>=spawn;
+    const displayVal = gameTime<spawn ? fmt(spawn) : isUp ? "UP NOW!" : fmt(timeLeft);
+    const displayColor = isUp?"#34d399":urgent?obj.color:"#f1f5f9";
+    return `<div class="card" style="border-color:${urgent?obj.color+"88":"var(--border)"};transition:border-color .3s">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span style="font-size:24px">${obj.icon}</span>
+        <span class="badge" style="background:${obj.color}22;color:${obj.color};border:1px solid ${obj.color}44">${obj.name}</span>
+      </div>
+      <div style="font-size:28px;font-weight:900;color:${displayColor};font-variant-numeric:tabular-nums">${displayVal}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px">${gameTime<spawn?"First spawn":isUp?"Take it!":"Next spawn"}</div>
+      <p style="color:#475569;font-size:11px;margin-top:8px;margin-bottom:0;line-height:1.5">${obj.description}</p>
+    </div>`;
+  }).join("");
+}
+</script>
+
+<!-- FOOTER -->
+<div id="main-footer" style="display:none;text-align:center;padding:32px 16px;border-top:1px solid #f59e0b18;color:var(--muted);font-size:12px;margin-top:40px;background:linear-gradient(0deg,#05080f,transparent)">
+  <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:12px;flex-wrap:wrap">
+    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:44px;height:44px;flex-shrink:0">
+      <defs>
+        <path id="topArcF" d="M 57.91,116.48 A 98,98 0 0 1 242.09,116.48"/>
+      </defs>
+      <circle cx="150" cy="150" r="98" fill="#0c1020" stroke="#f59e0b" stroke-width="16"/>
+      <circle cx="150" cy="150" r="84" fill="#101623" stroke="#22d3ee" stroke-width="3"/>
+      <g transform="rotate(-35 150 150)"><rect x="146" y="75" width="8" height="150" rx="4" fill="#fbbf24"/><rect x="138" y="68" width="24" height="16" rx="5" fill="#fbbf24"/><rect x="138" y="216" width="24" height="16" rx="5" fill="#fbbf24"/></g>
+      <g transform="rotate(35 150 150)"><rect x="146" y="75" width="8" height="150" rx="4" fill="#fbbf24"/><rect x="138" y="68" width="24" height="16" rx="5" fill="#fbbf24"/><rect x="138" y="216" width="24" height="16" rx="5" fill="#fbbf24"/></g>
+      <polygon points="124,178 176,178 150,202" fill="#ef4444"/>
+      <ellipse cx="150" cy="140" rx="34" ry="30" fill="#f1f5f9"/>
+      <polygon points="126,148 174,148 162,180 138,180" fill="#e2e8f0"/>
+      <path d="M114,138 C114,112 130,98 150,98 C170,98 186,112 186,138 C186,142 180,140 174,142 C162,136 138,136 126,142 C120,140 114,142 114,138 Z" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+      <rect x="146" y="100" width="8" height="34" rx="4" fill="#ef4444"/>
+      <circle cx="134" cy="130" r="10" fill="#22d3ee" opacity="0.85" stroke="#0c1020" stroke-width="2"/>
+      <circle cx="166" cy="130" r="10" fill="#22d3ee" opacity="0.85" stroke="#0c1020" stroke-width="2"/>
+      <ellipse cx="137" cy="142" rx="9" ry="11" fill="#0b1220"/>
+      <ellipse cx="163" cy="142" rx="9" ry="11" fill="#0b1220"/>
+    </svg>
+    <div>
+      <div style="font-size:11px;color:#f59e0b88;letter-spacing:3px;font-weight:700;text-transform:uppercase">Riders Motor Club</div>
+      <div style="font-size:22px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fbbf24,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">GILZHAR ALIEF</div>
+    </div>
+  </div>
+  ⚔️ <strong style="color:var(--gold)">ML Companion</strong> · Season 41 "Scarlet Embers" · Patch 2.1.88
+  <br><span style="opacity:.5;margin-top:4px;display:block">Data berdasarkan Patch 2.1.88 (17 Jun 2026) · Bukan afiliasi resmi Moonton</span>
+</div>
+
+</body>
+</html>
